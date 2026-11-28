@@ -8,6 +8,8 @@ Progress is measured by reproducible results, not feature counts.
 - [x] Complete Chinese, English and Japanese READMEs; editable Excalidraw identity.
 - [x] AI colour selection with original-pixel checks, prompt A/B and offline captured-output replay.
 - [x] Fixed-column curve grids and labelled heatmap-cell grids.
+- [x] Degradation stress benchmark with held-out seeds; opt-in unmixed colour,
+      rotation-aware frame calibration, per-point scatter audit and daily vertex fit.
 - [ ] Multi-run, held-out evaluation of prompt variants and provider stability.
 - [ ] Improve dense daily series: model stroke geometry near sharp turns and
       quantify visible-vs-occluded support without filling hidden spans.

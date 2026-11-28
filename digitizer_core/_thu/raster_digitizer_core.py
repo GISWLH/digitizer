@@ -252,6 +252,7 @@ def trace_colour_path(
     exclusion_bitmap: np.ndarray | None = None,
     suppress_horizontal: bool = True,
     min_chroma_fraction: float = 0.0,
+    score_override: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """Trace one visible colour curve with continuity-aware dynamic programming.
 
@@ -267,14 +268,21 @@ def trace_colour_path(
     height, width = rgb.shape[:2]
     if not (0 <= left < right < width and 0 <= top < bottom < height):
         raise ValueError("plot_bounds must fit image dimensions")
-    score_full, hard_full = colour_score(rgb, target, sigma=sigma, tolerance=tolerance)
     if not 0 <= min_chroma_fraction <= 1:
         raise ValueError("min_chroma_fraction must be in [0, 1]")
-    # GISWLH: broaden JPEG colour tolerance without admitting neutral axes.
-    target_chroma = float(np.ptp(_as_rgb(target)))
-    neutral = np.ptp(rgb.astype(float), axis=2) < target_chroma * min_chroma_fraction
-    score_full[neutral] = 0
-    hard_full[neutral] = False
+    if score_override is not None:
+        # GISWLH: caller-supplied evidence (background-unmixed colour model).
+        if score_override.shape != (height, width):
+            raise ValueError("score_override must match the image")
+        score_full = np.array(score_override, dtype=np.float32)
+        hard_full = score_full >= score_threshold
+    else:
+        score_full, hard_full = colour_score(rgb, target, sigma=sigma, tolerance=tolerance)
+        # GISWLH: broaden JPEG colour tolerance without admitting neutral axes.
+        target_chroma = float(np.ptp(_as_rgb(target)))
+        neutral = np.ptp(rgb.astype(float), axis=2) < target_chroma * min_chroma_fraction
+        score_full[neutral] = 0
+        hard_full[neutral] = False
     try:
         from legend_regions import exclusion_mask
     except ImportError:

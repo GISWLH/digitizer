@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0 — 2026-11-28
+
+- Add an opt-in background-unmixing colour model with stroke-core colour
+  refinement and competition between declared series.
+- Add rotation/shear-aware frame calibration from `[x_pixel, y_pixel, value]` anchors.
+- Add an opt-in per-point scatter audit policy with `residual_review_required` rows.
+- Add an opt-in vertex fit for dense regularly sampled series, with a shared,
+  fit-selected sampling grid and evidence rectification for rotated frames.
+- Add hysteresis seeding, an implicit neutral-ink competitor and a
+  frame-aware region so hidden spans are not refilled from fringes or spines.
+- Add a synthetic stress benchmark (17 figure types × 13 degradations) with
+  held-out seeds: 28.3% → 87.1% mean with the options. Defaults and the frozen
+  regression score (98.20%) are unchanged.
+- Retire the script-era `thu-digitizer-main` and standalone
+  `paper-figure-csv-ai` copies; this package is the only maintained engine.
+
 ## 0.3.0 — 2026-10-13
 
 - Integrate the paper-figure-csv-ai skill and optional GPT / Nano Banana colour-selection routes.
