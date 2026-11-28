@@ -1,6 +1,4 @@
-<p align="center"><img src="docs/assets/icon.svg" width="64" alt="Digitizer logo"></p>
-
-![Digitizer — Figures in. Evidence out.](docs/assets/banner.svg)
+![digitizer — Figures in. Evidence out.](assets/brand/banner.svg)
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -169,9 +167,11 @@ Contribute real paper figures and independent references to improve dense crossi
 
 ## Visual identity
 
-The banner and logo are drawn in **Excalidraw 0.18.1**, with SVG, PNG and editable scenes. The banner’s numbers are schematic, not experimental results.
+<img src="assets/brand/logo.svg" width="72" alt="digitizer pixel logo">
 
-[Banner source](docs/assets/banner.excalidraw) · [Logo source](docs/assets/icon.excalidraw) · [Design workflow](design/README.md)
+The banner and logo are pixel art. The mark is a curve and a pink sample point inside capture brackets; the wordmark and small type are hand-drawn bitmap glyphs. [`design/pixel/build.py`](design/pixel/build.py) places every pixel on an integer grid and exports matching SVG and PNG files from it. The banner is schematic: its table is read back from the drawn pixels, and the sample behind the masked legend stays empty. Its numbers are not experimental results. The gallery site keeps its Excalidraw artwork ([design workflow](design/README.md)).
+
+[Logo](assets/brand/logo.svg) · [Banner](assets/brand/banner.svg) · [Pixel source](design/pixel/build.py)
 
 ## Sources, licenses and citation
 

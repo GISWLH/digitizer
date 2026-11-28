@@ -1,10 +1,4 @@
-<!-- readme-visual-refresh:banner -->
-![digitizer — hand-drawn project banner](assets/readme/banner.svg)
-<!-- /readme-visual-refresh:banner -->
-
-<p align="center"><img src="docs/assets/icon.svg" width="64" alt="Digitizer logo"></p>
-
-![Digitizer — Figures in. Evidence out.](docs/assets/banner.svg)
+![digitizer — Figures in. Evidence out.](assets/brand/banner.svg)
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -173,16 +167,14 @@ digitizer extract --config figure.json --out runs/my-figure
 
 ## 视觉资产
 
-头图和 logo 使用 **Excalidraw 0.18.1** 手绘风格绘制，提供 SVG、PNG 和可编辑场景。头图中的数值为流程示意，不是实验结果。
+<img src="assets/brand/logo.svg" width="72" alt="digitizer 像素 logo">
 
-[Banner source](docs/assets/banner.excalidraw) · [Logo source](docs/assets/icon.excalidraw) · [Design workflow](design/README.md)
+头图和 logo 为像素风格：标志是捕获框中的曲线与粉色采样点，字标和小字均为手绘位图字形。全部像素由 [`design/pixel/build.py`](design/pixel/build.py) 在整数网格上逐点绘制，同一网格导出完全一致的 SVG 与 PNG。头图为流程示意：表格数值从图中绘制的像素读回，被图例遮罩挡住的样本保持为空；这些数值不是实验结果。交互画廊仍使用 Excalidraw 手绘素材（[Design workflow](design/README.md)）。
+
+[Logo](assets/brand/logo.svg) · [Banner](assets/brand/banner.svg) · [Pixel source](design/pixel/build.py)
 
 ## 来源、许可与引用
 
 软件采用 MIT；核心数字化能力来自 THU Digitizer。图件许可独立：Mayen et al. (2024) 为 CC BY 4.0；Veenendaal et al. (2007) 图件及改编证据为 **CC BY-NC-SA 2.5**，不适用软件的 MIT 许可。请同时引用软件及实际使用的论文。
 
 [Figure provenance](benchmarks/SOURCES.md) · [THU attribution](THIRD_PARTY_NOTICES.md) · [CITATION.cff](CITATION.cff)
-
-<!-- readme-visual-refresh:artwork-source -->
-[Editable banner artwork · Excalidraw](assets/readme/banner.excalidraw)
-<!-- /readme-visual-refresh:artwork-source -->

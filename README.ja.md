@@ -1,6 +1,4 @@
-<p align="center"><img src="docs/assets/icon.svg" width="64" alt="Digitizer logo"></p>
-
-![Digitizer — Figures in. Evidence out.](docs/assets/banner.svg)
+![digitizer — Figures in. Evidence out.](assets/brand/banner.svg)
 
 [简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
 
@@ -169,9 +167,11 @@ digitizer extract --config figure.json --out runs/my-figure
 
 ## ビジュアル素材
 
-ヘッダー画像とロゴは **Excalidraw 0.18.1** の手描きスタイルで作成し、SVG、PNG、編集可能なシーンを提供しています。ヘッダー画像の数値は説明用で、実験結果ではありません。
+<img src="assets/brand/logo.svg" width="72" alt="digitizer ピクセルロゴ">
 
-[Banner source](docs/assets/banner.excalidraw) · [Logo source](docs/assets/icon.excalidraw) · [Design workflow](design/README.md)
+ヘッダー画像とロゴはピクセルアートです。マークはキャプチャ枠の中の曲線とピンクのサンプル点で、ワードマークと小さな文字は手描きのビットマップ字形です。[`design/pixel/build.py`](design/pixel/build.py) がすべてのピクセルを整数グリッド上に配置し、同じグリッドから一致する SVG と PNG を書き出します。ヘッダー画像は説明用です。表の値は描画したピクセルから読み戻したもので、マスクされた凡例の裏にあるサンプルは空欄のままです。実験結果ではありません。ギャラリーサイトは Excalidraw の素材を引き続き使用します（[Design workflow](design/README.md)）。
+
+[Logo](assets/brand/logo.svg) · [Banner](assets/brand/banner.svg) · [Pixel source](design/pixel/build.py)
 
 ## 出典・ライセンス・引用
 
