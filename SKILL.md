@@ -73,6 +73,18 @@ Use the existing configs under `benchmarks/cases/` as runnable examples.
 Do not force unsupported 3D charts, arbitrary colour mixtures or unreadable axes
 through a convenient route. Explain the unresolved geometry and retain evidence.
 
+## Degraded, scanned or dense figures
+
+For blurred, JPEG, low-DPI, printed or rotated figures set `colour_model:
+"unmix"` and drop RGB-tuned `sigma`/`tolerance`/`color_tolerance`. Click
+ticks on their axis lines and write anchors as `[x_pixel, y_pixel, value]` when
+the page is rotated. For filled scatter, `audit_policy: "per_point"` flags only
+doubtful markers. For dense regularly sampled series (daily NEE), declare
+`vertex_step` with `vertex_grid: "endpoints"`; keep the column route for smooth
+or gappy curves. Inspect `evidence-{series}.png` and the refined colour in
+`report.json`, and check overlays at legends and same-hue crossings. Read
+[robustness](references/robustness.md) before quoting stress results.
+
 ## Deliver and validate
 
 Open the original, mask overlay and extraction overlay. Check accepted marks,

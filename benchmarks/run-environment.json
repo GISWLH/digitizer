@@ -10,21 +10,22 @@
     "PyMuPDF": "1.28.2"
   },
   "code_sha256": {
-    "digitizer_core/__init__.py": "bc0edac092f349a12408c1e1aa37e46052b59817720b9dd4436046f65256dd05",
+    "digitizer_core/__init__.py": "c9a1b00b0610eea041fa515f67a972bbeacce20f30017f0a56f8131cdcd4ba29",
     "digitizer_core/_thu/__init__.py": "13140b4e08e498d8e477fba021b387f800189bf4018039e96d5c6cb958ca328a",
     "digitizer_core/_thu/candidate_digitize_bar_chart.py": "ed3cd105c2ce4a7963c033fd4323e99704f794cdc3aa7c73e9c044463f3acc4b",
     "digitizer_core/_thu/candidate_digitize_heatmap.py": "eb2b7fe1e15c7abd44bba29fe5892823d8be4152765d8bcd6e67cd4eb6fa31f0",
     "digitizer_core/_thu/candidate_digitize_scatter.py": "0135e7223581c67a880c386cb08c7f82309e3de643ffac63d22123e53db01988",
     "digitizer_core/_thu/extraction_contract.py": "4722b51576092ab86a34dda2abf8d0de1d220b2cc14d0ad793560d385ac25805",
     "digitizer_core/_thu/legend_regions.py": "b134de30377df2932029cc96d31e22e0a4e8acc005b3909d4312340eb8ce9a5d",
-    "digitizer_core/_thu/raster_digitizer_core.py": "331c119d6708dec01edbb216ea606544a03ef38a6c2466244f0a7af4418bf4b6",
-    "digitizer_core/cli.py": "1b151d31b5a78afc143e4a299854139dba3390e856aaafdd4782cb6434052a02",
-    "digitizer_core/engine.py": "e66d659fbb23d9ffcdfb5db8e66225ce601890af35813c21ab5bf126985e6ecf",
+    "digitizer_core/_thu/raster_digitizer_core.py": "880a98c6acd850c13ff08ca0095b090df33dbe63b436e8fe56efbd95ccd272c1",
+    "digitizer_core/ai_assist.py": "05a0b249a0e3eac1ddc0413716a1a936f2ee4d8b35f0a04cd1fdacdd63172c2c",
+    "digitizer_core/ai_provider.py": "f465c6cd77428b087691ea5dd93194bfdc6e485845177a49d2554e573ae246e9",
+    "digitizer_core/calibration.py": "cde0d89ac6844760d7f23808a48f9d320eb00e94c14aba849a77706ef0ef185b",
+    "digitizer_core/cli.py": "53f3af0821a9c739bce301d4b9f0dad6a06150a74e597fbff0b17c4ee0939d99",
+    "digitizer_core/colour.py": "2e4026871d1abafd3e0d8f8cbc60873a7883e83a4ce5fd72ee2276ece9dc4d5c",
+    "digitizer_core/engine.py": "e1420f8743c5675c6c8b8e566b03dfcc0486a776496de8f531f0d7e3ab2261f0",
+    "digitizer_core/grid.py": "b3ae179903ee8382dc58664062c374861d6d8a117f9fe5e2d4088136e6837065",
     "digitizer_core/masks.py": "1308ee3f3ff32df563d80994be0e50fb1a7d58940f423eae3b6f9576f4c07c04",
-    "scripts/benchmark.py": "08dc8176087966ddfd7fe8ad812a51b6bc57af5b281fbb0bb127161df5b8ad0e",
-    "scripts/build_showcase.py": "b25b78918ce8b468d92f3e9735f6f6371c9367cff48532897f0af9dfd76f1e5d",
-    "scripts/prepare_flux.py": "ec52e32ec76c5478584b7a58fa32e1d295464610747e7a625d2389bedd6d9cbf",
-    "scripts/validate_flux.py": "221645e34745b2c38a38d556be2ec94dfe1c11ba6679a8abf047fc1d02edc19e",
-    "scripts/validate_paper.py": "4dd8ad1f128a6eb33296878cdda66453011dad028f7fd53642cc3481acd2d660"
+    "digitizer_core/vertex.py": "fcc32221a28182827b6204df2d53e5ffa37ed7bf4c69df9c178addc82c8de4ac"
   }
 }

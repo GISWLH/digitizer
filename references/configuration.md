@@ -45,6 +45,38 @@ colour and residual-audit parameters. Hollow accepts `color_tolerance`,
 `min_radius`, `max_radius`; isolated accepts `color_tolerance`, `min_diameter`,
 `max_diameter`. Declare the grammar from visible evidence, never an expected count.
 
+## Degradation-robust options (opt-in)
+
+Defaults reproduce the frozen benchmark. These options target figures that are
+blurred, compressed, low-resolution, printed, scanned or rotated; see
+[robustness](robustness.md) for the stress protocol and evidence.
+
+- `"colour_model": "unmix"` (top level or per series `parameters`): each pixel
+  is unmixed as paper + alpha × ink. Anti-aliased, blurred and JPEG strokes keep
+  a small residual while their alpha falls, so they remain evidence where a
+  fixed RGB radius rejects them. The nominal colour is snapped to observed
+  stroke cores (`refine_colour`, default true); the other declared series
+  compete, so a pixel better explained by another series is never target
+  evidence. `report.json` records paper, nominal and refined colours, and
+  `evidence-{series}.png` is the score map the routes measured. RGB-tuned
+  `sigma`/`tolerance`/`color_tolerance` values do not transfer; drop them.
+- Frame anchors `[x_pixel, y_pixel, value]` on both axes (click each tick on
+  its axis line) fit a rotation- and shear-aware axis frame without resampling
+  the source. Two-element anchors keep the separable model. Do not mix forms.
+- `"audit_policy": "per_point"` (filled scatter): a residual found by the
+  relaxed audit withholds only itself, as a `residual_review_required` row
+  with pixel coordinates and no value, instead of the whole series. An empty
+  detection or a Pearson mismatch still withholds the series.
+- `vertex_step` (line, unmix only): the reviewer declares regular sampling
+  (1 for daily data on a day axis). One y per sample is fitted so that the
+  rendered thick polyline explains the visible ink; columns covered by other
+  series are neutral, and a sample whose own column has no target ink stays
+  `vertex_hidden`. `vertex_grid: "endpoints"` derives the grid from the
+  stroke's visible ends and selects the count and sub-pixel phase by fit cost,
+  shared by every series with the same step, which absorbs ~1% anchor scale
+  error. `vertex_origin` and `stroke_width` override the defaults. Use it for
+  dense, kinked series only; smooth or gappy curves keep the column route.
+
 For bars, a `bar` object supplies THU's `plot_bounds`, `value_axis`
 `[pixel0,value0,pixel1,value1]`, `orientation`, `layout`, `series_colors` and
 `categories` `[[label,centre_pixel], ...]`. For heatmaps, `heatmap` supplies

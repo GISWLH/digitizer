@@ -19,6 +19,17 @@
 - **Complete evidence bundle**: CSV, original, masks, overlay, CSV reconstruction, comparison, uncertainty estimates and SHA-256 provenance.
 - **Multiple chart types**: continuous lines, linear/log axes, filled/hollow scatter, bars and heatmaps. Calibration and series semantics require visual review.
 
+## v1.0: degradation-robust extraction (opt-in)
+
+Literature figures are blurred, JPEG-compressed, rendered at low DPI, print-shifted or scanned at an angle. On a held-out stress benchmark of 17 synthetic figure types × 13 degradations, the default configuration averages **28.3%**; with the options below it reaches **87.1%** (cases ≥90%: 72 → 344 of 442). The frozen regression score is unchanged (98.20%).
+
+- `colour_model: "unmix"`: pixels are unmixed as paper + alpha × ink, the legend colour is snapped to the observed ink, declared series compete by maximum likelihood, and neutral axis/text ink never counts for a coloured series.
+- `[x_pixel, y_pixel, value]` anchors: rotation- and shear-aware frame calibration without resampling the source.
+- `audit_policy: "per_point"`: the scatter audit withholds only the doubtful point.
+- `vertex_step`: after declaring regular (e.g. daily) sampling, one value per sample is fitted by rendering the thick polyline. On real FLUX panels f02/f03, Stein days within 1% rise from 52.7%/35.6% to **95.9%/92.9%**. Hidden days stay missing.
+
+[Protocol, results and limitations](references/robustness.md) · [Configuration](references/configuration.md#degradation-robust-options-opt-in) · `make stress`
+
 ## AI fill-and-extract: Nano Banana / GPT image 2.5
 
 **Mask legends and clutter → colour one target red → verify original pixels → THU extraction → grid CSV.**

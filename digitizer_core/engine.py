@@ -8,6 +8,9 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw
 from .masks import read_config, region_mask, mask_overlay, sha256
+from .calibration import calibration, separable_anchors
+from .colour import score_map, normalised_image, score_tolerance
+from . import vertex
 from ._thu.raster_digitizer_core import AxisCalibration, trace_colour_path
 from ._thu.candidate_digitize_scatter import extract_scatter_points
 from ._thu.candidate_digitize_bar_chart import extract_bar_chart
@@ -23,9 +26,9 @@ def save_json(path, obj):
 
 def axes(config):
     result = []
-    for name in ("x", "y"):
+    for name, anchors in zip(("x", "y"), separable_anchors(config)):
         c = config["axes"][name]
-        pairs = np.asarray(c["anchors"], dtype=float)
+        pairs = np.asarray(anchors, dtype=float)
         if pairs.ndim != 2 or pairs.shape[1] != 2 or not np.isfinite(pairs).all():
             raise ValueError("Axis anchors must be finite [pixel, value] pairs.")
         result.append(AxisCalibration.fit(pairs, scale=c.get("scale", "linear")))
@@ -105,48 +108,173 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
     records, details = [], {}
     if kind in {"line", "scatter"}:
         xaxis, yaxis = axes(config)
+        cal = calibration(config)
+        details["calibration"] = cal.report()
+        x_anchors, y_anchors = separable_anchors(config)
         bounds = tuple(config["plot_bounds"])
         names = [s["name"] for s in config["series"]]
         if not names or len(names) != len(set(names)):
             raise ValueError("Provide unique, nonempty series names.")
+        def series_score(other):
+            """(score, mask) of another series, for a grid shared across series."""
+            other_mask = region_mask(image.size, exclusions, other["name"])
+            sc, _ = score_map(rgb, other["color"], bounds, competitors=[s["color"] for s in config["series"] if s["name"] != other["name"]],
+                exclusion=other_mask | outside_frame, refine=other.get("parameters", {}).get("refine_colour", True))
+            return sc, other_mask
+        vertex_grids = {}
+        # A rotated frame lets spines cross the axis-aligned bounds; outside the
+        # frame is never evidence. Top/bottom shrink by the 3 px edge margin; curves
+        # legitimately end on the left/right limits. Statuses still use the masks.
+        outside_frame = np.zeros(rgb.shape[:2], bool)
+        if hasattr(cal, "rectifier"):
+            _, rect, back, _ = cal.rectifier(bounds)
+            corners = [back(x, y) for x, y in ((rect[0], rect[1]+3), (rect[2], rect[1]+3), (rect[2], rect[3]-3), (rect[0], rect[3]-3))]
+            frame = Image.new("1", image.size, 0); ImageDraw.Draw(frame).polygon([tuple(map(float, c)) for c in corners], fill=1)
+            outside_frame = ~np.asarray(frame, dtype=bool)
         for series in config["series"]:
             name, color = series["name"], series["color"]
             if series.get("marker", "filled") not in {"filled", "hollow", "isolated"}:
                 raise ValueError("Unknown marker route: use filled, hollow, or isolated.")
             mask = region_mask(image.size, exclusions, name)
             options = dict(series.get("parameters", {}))
-            if kind == "line":
+            model = options.pop("colour_model", config.get("colour_model", "rgb"))
+            unmix_options = {k: options.pop(k) for k in ("refine_colour", "residual_sigma", "competition_margin") if k in options}
+            audit_policy = options.pop("audit_policy", config.get("audit_policy", "series"))
+            if audit_policy not in {"series", "per_point"}:
+                raise ValueError("audit_policy must be series or per_point.")
+            source_rgb, source_path = rgb, image_path
+            if model == "unmix":
+                # Background-unmixed evidence; competitors are the other declared series.
+                score, evidence = score_map(rgb, color, bounds, competitors=[s["color"] for s in config["series"] if s["name"] != name],
+                    exclusion=mask | outside_frame, refine=unmix_options.get("refine_colour", True),
+                    residual_sigma=unmix_options.get("residual_sigma"), competition_margin=unmix_options.get("competition_margin", 0.0))
+                details[f"colour:{name}"] = evidence
+                source_rgb = normalised_image(score, color)
+                source_path = output_dir/f"evidence-{name}.png"
+                Image.fromarray(source_rgb).save(source_path)
+            elif model != "rgb":
+                raise ValueError("colour_model must be rgb or unmix.")
+            vertex_step = options.pop("vertex_step", None)
+            vertex_origin = options.pop("vertex_origin", None)
+            vertex_grid = options.pop("vertex_grid", "calibrated")
+            if kind == "line" and vertex_step is not None:
+                # Declared regular sampling: one fitted y per sample, never per column.
+                if model != "unmix":
+                    raise ValueError("vertex_step requires colour_model unmix.")
+                threshold = options.get("score_threshold", .30)
+                fit = dict(width=options.get("stroke_width"), edge_margin=options.get("edge_margin", 3))
+                prep = vertex.prepare(rgb, score, mask, bounds, cal, xaxis, vertex_step, vertex_origin)
+                if vertex_grid == "endpoints":
+                    shared_key = ("endpoints", vertex_step)
+                    if shared_key not in vertex_grids:
+                        # Every endpoints series with this step shares one grid.
+                        group = [s for s in config["series"] if s.get("parameters", {}).get("vertex_grid") == "endpoints"
+                                 and s["parameters"].get("vertex_step") == vertex_step]
+                        preps = [prep if s["name"] == name else vertex.prepare(rgb, *series_score(s), bounds, cal, xaxis, vertex_step, vertex_origin)
+                                 for s in group]
+                        columns, grid, fits = vertex.shared_grid(preps, threshold, **fit)
+                        vertex_grids[shared_key] = (columns, grid, dict(zip([s["name"] for s in group], fits)))
+                    columns, grid, fits = vertex_grids[shared_key]
+                    vertices, info = fits[name]
+                    info = dict(info, grid=grid)
+                    back = prep["back"]
+                    xs = np.array([xaxis.value_at_pixel(c) if back is None else cal.to_data(*back(c, prep["bounds"][3]))[0] for c in columns])
+                elif vertex_grid == "calibrated":
+                    vertices, info = vertex.fit_vertices(prep["evidence"], prep["paper"], prep["bounds"], prep["columns"], threshold=threshold, **fit)
+                    xs = prep["xs"]
+                else:
+                    raise ValueError("vertex_grid must be calibrated or endpoints.")
+                if prep["back"] is not None:
+                    for v in vertices:
+                        if v["y_pixel"] is not None:
+                            v["x_pixel"], v["y_pixel"] = map(float, prep["back"](v["x_pixel"], v["y_pixel"]))
+                    info["rectified"] = True
+                for v in vertices:
+                    # A fit pulled into a reviewed exclusion would be a hidden value.
+                    if v["y_pixel"] is not None and mask[int(round(v["y_pixel"])), int(round(v["x_pixel"]))]:
+                        v.update(y_pixel=None, uncertainty_px=None, status="excluded")
+                details[name] = dict(route="vertex_fit", vertex_step=vertex_step, origin=prep["origin"], **info)
+                points = [dict(v, x_value=float(x)) for v, x in zip(vertices, xs)]
+            elif kind == "line":
                 # A long horizontal stroke can be valid scientific data.
                 # Axes/grid lines need explicit geometry; occupancy is not proof.
                 options.setdefault("suppress_horizontal", False)
                 options.setdefault("min_chroma_fraction", .12)
+                if model == "unmix":
+                    options.setdefault("score_threshold", .30)
+                    options["score_override"] = score
+                seed_score = options.pop("seed_score", None)
                 trace = trace_colour_path(rgb, target=color, plot_bounds=bounds, exclusion_bitmap=mask, **options)
+                if model == "unmix":
+                    # Hysteresis: weak evidence continues a stroke but cannot start one.
+                    # After a hidden span the path would otherwise restart on faint
+                    # chroma fringes of neighbouring series. The seed is relative to
+                    # this stroke's own peaks, so a uniformly blurred line still seeds.
+                    path, unseeded, start = trace["path"], 0, 0
+                    peaks = [p["peak_score"] for p in path if p["y_pixel"] is not None]
+                    if seed_score is None:
+                        seed_score = max(options["score_threshold"] + .05, .5 * float(np.median(peaks))) if peaks else 1.0
+                    trace["seed_score"] = seed_score
+                    for end in range(len(path) + 1):
+                        if end == len(path) or path[end]["y_pixel"] is None:
+                            run_ = path[start:end]
+                            if run_ and max(p["peak_score"] for p in run_) < seed_score:
+                                for p in run_:
+                                    p.update(y_pixel=None, status="weak_unseeded", uncertainty_px=None)
+                                unseeded += len(run_)
+                            start = end + 1
+                    trace["unseeded_columns"] = unseeded
                 details[name] = trace
                 points = [dict(x_pixel=p["x_pixel"], y_pixel=p["y_pixel"], status=p["status"], uncertainty_px=p.get("uncertainty_px")) for p in trace["path"]]
             elif series.get("marker", "filled") == "hollow":
-                points = hollow_points(rgb, mask, bounds, color, **dict(tolerance=options.pop("color_tolerance",36), **options))
+                tolerance = options.pop("color_tolerance", score_tolerance(color, .4) if model == "unmix" else 36)
+                points = hollow_points(source_rgb, mask, bounds, color, **dict(tolerance=tolerance, **options))
                 details[name] = {"route": "visible_ring_interiors", "status": "candidate", "count": len(points)}
             elif series.get("marker") == "isolated":
-                points = isolated_points(rgb, mask, bounds, color, **options)
+                if model == "unmix":
+                    # Negative space separates cores from same-colour curves: anti-aliased
+                    # outline pixels must not bridge it, so only near-solid ink counts.
+                    options.setdefault("color_tolerance", score_tolerance(color, .8))
+                points = isolated_points(source_rgb, mask, bounds, color, **options)
                 details[name] = {"route": "isolated_compact_cores", "status": "candidate", "count": len(points),
                     "limitations": "Fused or fully occluded cores are not recoverable. Partial cores have increased uncertainty."}
             else:
-                report = extract_scatter_points(image_path, plot_bounds=bounds,
-                    x_anchors=config["axes"]["x"]["anchors"], y_anchors=config["axes"]["y"]["anchors"],
+                if model == "unmix":
+                    options.setdefault("color_tolerance", score_tolerance(color, .4))
+                report = extract_scatter_points(source_path, plot_bounds=bounds,
+                    x_anchors=x_anchors, y_anchors=y_anchors,
                     x_scale=xaxis.scale, y_scale=yaxis.scale, marker_mode="color", marker_color=color,
                     exclusion_bitmap=mask, **options)
                 details[name] = report
+                residuals = report.get("residual_audit", {}).get("candidates", [])
+                # per_point: a residual blocks only itself. Only the audit may have failed;
+                # an empty detection or a Pearson mismatch still withholds the series.
+                only_audit = report["reason"] == "relaxed negative-space audit found unresolved marker-like residuals"
+                accepted = report["numeric_output_authorized"] or (audit_policy == "per_point" and only_audit)
                 points = [dict(x_pixel=p["pixel_x"],y_pixel=p["pixel_y"],uncertainty_px=.75,
-                               status="visible" if report["numeric_output_authorized"] else "candidate_not_authorized") for p in report["points"]]
+                               status="visible" if accepted else "candidate_not_authorized") for p in report["points"]]
+                if audit_policy == "per_point" and only_audit:
+                    report["audit_policy"] = "per_point"
+                    points += [dict(x_pixel=r["pixel_x"],y_pixel=None,residual_y_pixel=r["pixel_y"],status="residual_review_required") for r in residuals]
             for p in points:
                 px, py = p["x_pixel"], p["y_pixel"]
                 if py is not None and mask[int(round(py)), int(round(px))]:
                     raise RuntimeError("Extractor emitted a value inside an exclusion.")
                 status = p.get("status", "visible")
-                records.append(dict(series=name,x=xaxis.value_at_pixel(px),y=yaxis.value_at_pixel(py) if py is not None else None,
-                    x_pixel=px,y_pixel=py,status=status,
-                    extraction_error=yaxis.uncertainty_at_pixel(py,pixel_sigma=p.get("uncertainty_px") or .75) if py is not None else None,
-                    x_error=xaxis.uncertainty_at_pixel(px,pixel_sigma=.75)))
+                if "x_value" in p:
+                    # Vertex rows carry the declared sample x; y is measured.
+                    x_value, x_error = p["x_value"], 0.0
+                    y_value = cal.to_data(px, py)[1] if py is not None else None
+                    y_error = cal.errors(px, py, pixel_sigma=p.get("uncertainty_px") or .75)[1] if py is not None else None
+                elif py is None:
+                    # A gap has no row, so the column keeps the bottom-axis x of a frame.
+                    x_value, y_value = xaxis.value_at_pixel(px), None
+                    x_error, y_error = xaxis.uncertainty_at_pixel(px, pixel_sigma=.75), None
+                else:
+                    x_value, y_value = cal.to_data(px, py)
+                    x_error, y_error = cal.errors(px, py, pixel_sigma=p.get("uncertainty_px") or .75)
+                records.append(dict(series=name,x=x_value,y=y_value,x_pixel=px,y_pixel=py if py is not None else p.get("residual_y_pixel"),status=status,
+                    extraction_error=y_error,x_error=x_error))
     elif kind == "bar":
         if any(r.get("type", "rectangle") != "rectangle" or r.get("series") for r in exclusions):
             raise ValueError("Bar route currently supports global rectangles only.")
@@ -211,7 +339,8 @@ def render(image, config, records, out, mask):
                 x,y=p["x_pixel"],p["y_pixel"]
                 if p["y"] is None:previous=None;continue
                 if config["kind"]=="line":
-                    if previous is not None and x-previous[0]<=1.5:d.line([previous,(x,y)],fill=series["color"],width=3)
+                    # Adjacent fitted vertices are joined; a hidden vertex already reset the path.
+                    if previous is not None and (x-previous[0]<=1.5 or p["status"]=="vertex_fit"):d.line([previous,(x,y)],fill=series["color"],width=3)
                     previous=(x,y)
                 else:d.ellipse((x-4,y-4,x+4,y+4),fill=series["color"])
     elif config["kind"]=="heatmap":
