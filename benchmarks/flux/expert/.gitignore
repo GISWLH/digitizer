@@ -1,0 +1,6 @@
+columns_*.json
+rows_*.json
+f0?_expert_reference.csv
+verification/*
+!verification/*_final_overview.png
+__pycache__/

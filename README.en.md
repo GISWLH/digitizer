@@ -1,180 +1,262 @@
-![digitizer — Figures in. Evidence out.](assets/brand/banner.svg)
+<div align="center">
 
-[简体中文](README.md) · [English](README.en.md) · [日本語](README.ja.md)
+<img src="assets/brand/banner.svg" alt="digitizer — Figures in. Evidence out." width="100%">
 
-[![CI](https://github.com/GISWLH/digitizer/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/digitizer/actions) ![Python](https://img.shields.io/badge/Python-3.11%2B-315847) ![Software license](https://img.shields.io/badge/Software-MIT-cdeaac)
+### Read the numbers back out of scientific figures, and leave what you can't see empty.
 
-# Turn paper curves into auditable data.
+[![CI](https://github.com/GISWLH/digitizer/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/digitizer/actions)
+[![Release](https://img.shields.io/github/v/release/GISWLH/digitizer?color=0089de&label=release)](https://github.com/GISWLH/digitizer/releases)
+![Python](https://img.shields.io/badge/python-3.11%2B-142723)
+![License](https://img.shields.io/badge/software-MIT-d9f99d)
+[![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-f54a8b)](SKILL.md)
+[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/digitizer/)
 
-**Digitizer** turns scientific figures into CSV, built on [THU Digitizer](https://github.com/Rimagination/thu-digitizer). It extends legend exclusion, preserves occluded gaps and packages the evidence as a CLI and installable agent skill.
+[简体中文](README.md) · **English** · [日本語](README.ja.md)
 
-**[→ Interactive evidence gallery](https://giswlh.github.io/digitizer/)** · [Agent skill](SKILL.md) · [Configuration](references/configuration.md)
+[Gallery](https://giswlh.github.io/digitizer/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Scores](#every-score-including-the-failures) · [Agent skill](#use-it-from-your-ai-agent) · [Limits](#honest-limits)
 
-## Core capabilities
+</div>
 
-- **Precise legend masks**: rectangles, polygons and per-series exclusions applied to extraction and residual-point checks.
-- **Visible evidence only**: source images remain intact; no interpolation, generative repair or reference values fill hidden curves.
-- **Complete evidence bundle**: CSV, original, masks, overlay, CSV reconstruction, comparison, uncertainty estimates and SHA-256 provenance.
-- **Multiple chart types**: continuous lines, linear/log axes, filled/hollow scatter, bars and heatmaps. Calibration and series semantics require visual review.
+<p align="center"><img src="assets/readme/hero.gif" alt="A real paper figure: the legend is masked, a scan line traces the measured NEE curve, and CSV rows fill in. Hidden hours show as empty rows." width="100%"></p>
 
-## v1.0: degradation-robust extraction (opt-in)
+<p align="center"><sub>Real run on Mayen et al. (2024), Fig. 5a (CC BY 4.0). Every blue sample and every CSV row comes from the published <a href="docs/cases/f05/data.csv">data.csv</a>.</sub></p>
 
-Literature figures are blurred, JPEG-compressed, rendered at low DPI, print-shifted or scanned at an angle. On a held-out stress benchmark of 17 synthetic figure types × 13 degradations, the default configuration averages **28.3%**; with the options below it reaches **87.1%** (cases ≥90%: 72 → 344 of 442). The frozen regression score is unchanged (98.20%).
+A large share of published measurements exists only as curves in figures. Clicking points off them by hand is slow. Auto-tracers fill the gaps behind legends and crossing lines without telling you. **digitizer** extracts only the pixels it can see, records every gap, and ships each CSV with the evidence needed to check it. It runs as a CLI or as an AI-agent skill, and is built on [THU Digitizer](https://github.com/Rimagination/thu-digitizer).
 
-- `colour_model: "unmix"`: pixels are unmixed as paper + alpha × ink, the legend colour is snapped to the observed ink, declared series compete by maximum likelihood, and neutral axis/text ink never counts for a coloured series.
-- `[x_pixel, y_pixel, value]` anchors: rotation- and shear-aware frame calibration without resampling the source.
-- `audit_policy: "per_point"`: the scatter audit withholds only the doubtful point.
-- `vertex_step`: after declaring regular (e.g. daily) sampling, one value per sample is fitted by rendering the thick polyline. On real FLUX panels f02/f03, Stein days within 1% rise from 52.7%/35.6% to **95.9%/92.9%**. Hidden days stay missing.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-[Protocol, results and limitations](references/robustness.md) · [Configuration](references/configuration.md#degradation-robust-options-opt-in) · `make stress`
+**🎯 Legend-aware masks**<br>
+Rectangles, polygons and per-series exclusions. They constrain both extraction and the residual check, so a legend swatch never becomes data.
 
-## AI fill-and-extract: Nano Banana / GPT image 2.5
+</td>
+<td width="33%" valign="top">
 
-**Mask legends and clutter → colour one target red → verify original pixels → THU extraction → grid CSV.**
-The integrated [paper-figure-csv-ai skill](skills/paper-figure-csv-ai/SKILL.md) includes runnable commands, versioned prompts, source/output hashes, reviewed registration and offline replay. AI supplies a selection hint; final measurements come from the original. Hidden data remain missing.
+**🕳️ Hidden stays hidden**<br>
+No interpolation, generative repair or reference values. A span hidden behind another line is an empty row, not a guess.
 
-![Real FLUX: legend mask, AI colouring, source verification, grid and CSV reconstruction](docs/ai/a02/process.png)
+</td>
+<td width="33%" valign="top">
 
-Live APIYI calls on 2026-10-13: two GPT cases plus one legacy-prompt control, and one Nano Banana case. These are **complete-pipeline scores**, alongside direct THU extraction of the same target. One successful generation per prompt is neither a model ranking nor proof that recolouring improves accuracy.
+**🧾 Evidence bundle**<br>
+CSV, original, mask, overlay, rebuild from CSV, comparison, error estimates and SHA-256 provenance. Every number can be traced to a pixel.
 
-| Case | Model and target | AI-assisted result | Direct THU | Process and data |
-|---|---|---:|---:|---|
-| a01 · Same-colour markers and fit (manuscript) | GPT · blue marker filling | **96.77% F1**, 15/16 matches | 96.77% | [Process](docs/ai/a01/process.png) · [CSV](docs/ai/a01/data.csv) |
-| a02 · Real salt-marsh NEE | GPT · separate blue line, band and estimates | **Unscored**; 759 numeric columns | 792 numeric columns | [Process](docs/ai/a02/process.png) · [Grid CSV](docs/ai/a02/grid.csv) |
-| a03 · Real peat-grassland cumulative NEE | Nano Banana Pro · Stein blue line | **97.51%**, 391/401 hits | 97.51% | [Process](docs/ai/a03/process.png) · [CSV](docs/ai/a03/data.csv) |
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-Scatter uses one-to-one F1. Case a03 uses independent PDF paths with a tolerance of 1% of the y-axis range; missing samples count as misses. It evaluates only Stein, unlike f04's two-curve score of 95.39%. Case a02 has no independent author values; appearance and colour support are not accuracy. These cases are excluded from the original 11-case macro score.
+**🌫️ Survives bad scans** <sup>v1.0</sup><br>
+Paper + ink colour unmixing, rotation-aware frames and a per-day vertex fit. Held-out stress score: 28.3% → 87.1%.
 
-### What changed in the prompt
+</td>
+<td valign="top">
 
-The old instruction “make the target red and keep other curves and legends unchanged” retains existing red distractors. The new prompt specifies **one series, locked geometry, removal of legends and unrelated curves/bands/error bars, preserved calibration marks, and no invented hidden data**. Scatter shapes must first exist in the original, preventing AI selections from turning fragments of a fitted curve into false dots.
+**🤖 Agent-native**<br>
+The repository root is a skill. Ask Claude Code or Codex to "digitize this figure" and get reviewed CSV plus evidence back.
 
-![Old versus new prompt, same input and model](docs/ai/a02/prompt-ab.png)
+</td>
+<td valign="top">
 
-In this A/B with identical masked input, the registered red-pixel fraction unsupported by nearby original target colour fell from **34.81% → 18.87%**. This is a cleanup diagnostic, **not accuracy**. Final numeric columns also fell from 788 to 759; the coverage cost remains visible. [New prompt](docs/ai/a02/prompt.txt) · [Legacy prompt](docs/ai/a02/legacy-prompt.txt) · [All results](benchmarks/ai/results.json)
+**🎨 AI recolouring, audited**<br>
+GPT image / Nano Banana can isolate one series. Measurements always come from the original pixels, never from the generated image.
 
-<details><summary>Nano Banana real-paper workflow and GPT marker-filling workflow</summary>
-
-![Nano Banana: real FLUX single-curve extraction](docs/ai/a03/process.png)
-
-![GPT: marker filling and original-shape verification](docs/ai/a01/process.png)
-
-Nano Banana changed the output dimensions. Registration uses four measured frame landmarks, never automatic scaling based on dimensions. [Review](docs/ai/a03/review.json) · [Raw output](docs/ai/a03/generated.png) · [Request record](docs/ai/a03/request.json)
-
-</details>
-
-### Grid extraction: curve samples and heatmap cells
-
-Line grids use the nearest original column at fixed x positions; missing positions remain empty, with no interpolation across occlusions. The heatmap preserves labels, colour calibration and censored intervals across **32 × 21 = 672** cells. Quantitative heatmaps are measured in their original colours, without generative recolouring.
-
-![Real-paper heatmap: original, calibrated grid and cell extraction](docs/ai/grid/process.png)
-
-[672-cell CSV](docs/ai/grid/grid.csv) · [49-position line grid](docs/ai/a02/grid.csv) · [Method, live calls and offline replay](references/ai-workflow.md)
-
-```bash
-python -m pip install -e '.[ai,dev,pdf]'
-# Free offline replay of saved live outputs; no API call.
-python scripts/validate_ai.py --require-90
-digitizer grid --config benchmarks/flux/f05/config.json --columns 49 --out runs/line-grid
-digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
-# ai-edit explicitly initiates paid calls for new figures; see the method guide.
-```
-
-## 8 panels from real FLUX papers
-
-This update adds **8 panels and 12 curves from 2 papers**. These are digitization demonstrations, not new-station admissions; they do not populate the research subproject’s station output tables. NEE, respiration and partitioned photosynthesis retain separate semantics.
-
-Seasonal salt-marsh measured NEE: extract only the blue curve, with the standard-deviation band and estimated curves retained in the original. Winter is shown below. CSV reconstructions preserve every gap.
-
-![FLUX winter: original and CSV reconstruction](docs/cases/f05/comparison.png)
-
-[Original](docs/cases/f05/original.png) · [Overlay](docs/cases/f05/overlay.png) · [Mask](docs/cases/f05/legend-overlay.png) · [CSV](docs/cases/f05/data.csv)
-
-### Cumulative NEE, two curves
-
-![Cumulative NEE: original and CSV reconstruction](docs/cases/f04/comparison.png)
-
-**Cumulative NEE, two curves: 95.39%.** At 401 fixed positions per curve, raster extraction is compared with independent PDF vector paths. Tolerance is 1% of the y-axis range; missing samples count as misses. This measures reconstruction of plotted geometry, not raw-observation accuracy. Three dense daily panels remain below 90% and are published as challenge cases.
-
-| Case | Validation | Score | Files |
-|---|---|---:|---|
-| f01 · Peat grassland · daily NEE | PDF vector paths | 52.24% · Challenge case | [CSV](docs/cases/f01/data.csv) · [JSON](docs/cases/f01/metrics.json) |
-| f02 · Peat grassland · respiration | PDF vector paths | 63.84% · Challenge case | [CSV](docs/cases/f02/data.csv) · [JSON](docs/cases/f02/metrics.json) |
-| f03 · Peat grassland · gross photosynthesis | PDF vector paths | 53.87% · Challenge case | [CSV](docs/cases/f03/data.csv) · [JSON](docs/cases/f03/metrics.json) |
-| f04 · Peat grassland · cumulative NEE | PDF vector paths | 95.39% | [CSV](docs/cases/f04/data.csv) · [JSON](docs/cases/f04/metrics.json) |
-| f05 · Salt-marsh measured NEE · winter | No independent reference | Unscored | [CSV](docs/cases/f05/data.csv) · [JSON](docs/cases/f05/metrics.json) |
-| f06 · Salt-marsh measured NEE · spring | No independent reference | Unscored | [CSV](docs/cases/f06/data.csv) · [JSON](docs/cases/f06/metrics.json) |
-| f07 · Salt-marsh measured NEE · summer | No independent reference | Unscored | [CSV](docs/cases/f07/data.csv) · [JSON](docs/cases/f07/metrics.json) |
-| f08 · Salt-marsh measured NEE · fall | No independent reference | Unscored | [CSV](docs/cases/f08/data.csv) · [JSON](docs/cases/f08/metrics.json) |
-
-The four seasonal salt-marsh panels are raster images. Author data are available on request, so no accuracy is assigned. Peat-grassland daily series include gap filling; Reco/GEP are partitioned estimates and are not labelled independently measured observations.
-
-## Regression tests and independent validation
-
-The original **11 regression tasks score 98.20% macro, with 11/11 ≥90%**: eight synthetic fixtures and three manuscript tasks with reviewed calibration. Lines use a 1% range hit rate; scatter uses one-to-one F1 at 1% normalized coordinate distance. Four simple examples were retired from the main gallery and retained as regression fixtures. This score excludes the new FLUX panels and is not a guarantee for arbitrary papers.
-
-Separate Nature Medicine heatmap validation: 578 numeric cells and 94 censored intervals; MAE 0.00329, raw strict score **84.60%**, and **98.79%** after accounting for two-decimal reference rounding. This case is reported separately.
-
-[Evaluation protocol](references/benchmark.md) · [FLUX protocol](references/flux-validation.md) · [Machine-readable results](benchmarks/results.json)
+</td>
+</tr>
+</table>
 
 ## Quick start
 
 ```bash
-git clone https://github.com/GISWLH/digitizer.git
-cd digitizer
-python3 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/GISWLH/digitizer.git && cd digitizer
+python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 python -m pip install -e '.[dev,pdf]'
+
 digitizer extract --config benchmarks/flux/f05/config.json --out runs/demo
-python scripts/validate_flux.py
-python scripts/benchmark.py --ablation --require-90
-python scripts/validate_paper.py
+# runs/demo/ → data.csv, overlay.png, comparison.png, legend-overlay.png, report.json
 ```
 
-The example uses bundled images and needs no API key. On Windows, activate with `.venv\Scripts\activate`.
-
-### Your own figure
+The demo uses a bundled real figure and needs no API key. On your own figure:
 
 ```bash
-digitizer inspect figure.png --plot-bounds 80,30,950,650 --out figure.json
+digitizer render-pdf paper.pdf --page 4 --dpi 200 --out page4.png       # PDFs only
+digitizer inspect page4.png --plot-bounds 80,30,950,650 --out figure.json
+# review figure.json: axis anchors, target series, legend exclusions → "reviewed": true
 digitizer extract --config figure.json --out runs/my-figure
 ```
 
-Between these commands, review the original and proposed masks; fill axis anchors, target series and exclusions, record `review_note`, and set `reviewed: true`. Optional local OCR: `pip install ".[ocr]"`, then `inspect --ocr`. OCR only proposes candidates.
+`inspect` only proposes candidates (optional OCR: `pip install '.[ocr]'`, then `inspect --ocr`). A human or an agent confirms the axes, series and masks before extraction runs. This review step is deliberate. See [configuration](references/configuration.md).
 
-## Use as an agent skill
+## How it works
 
-The repository root is the skill package. Clone it to `~/.codex/skills/digitizer` and install dependencies, or install the repository root with a skill installer.
+```mermaid
+flowchart LR
+    A["figure.png<br/>or PDF page"] --> B["inspect<br/>axis + legend candidates"]
+    B --> C{"review<br/>anchors · series · masks"}
+    C --> D["extract<br/>visible ink only"]
+    D --> E[("data.csv<br/>gaps kept empty")]
+    D --> F["overlay · rebuild<br/>comparison"]
+    D --> G["report.json<br/>SHA-256 · errors"]
+```
+
+Every run writes this bundle. In the card below, the left panel is the paper figure. The right panel redraws `data.csv` over a faded copy of it, so registration errors are visible at a glance. Pink bands are spans that were left empty. The open circles are a blind expert's independent picks (see [how the raster panels were rated](#how-the-raster-panels-were-rated)).
+
+<p align="center"><img src="docs/cases/f05/comparison.png" alt="Evidence card for f05: paper figure next to the CSV redrawn over a ghost of the original, with masked legend, empty spans and expert picks" width="100%"></p>
+
+## Every score, including the failures
+
+<p align="center"><img src="assets/readme/scoreboard.png" alt="Bar chart of every published score grouped by reference type, with a 90% threshold line" width="100%"></p>
+
+| What was checked | Score | Against |
+|---|---:|---|
+| 11 frozen regression tasks (8 synthetic, 3 manuscript) | **98.20%** macro, 11/11 ≥ 90% | Frozen generating values |
+| Nature Medicine heatmap, 578 cells + 94 saturated intervals | **98.79%** rounding-aware (84.60% raw) | Authors' supplementary workbook |
+| Real FLUX cumulative NEE, two curves (f04) | **95.39%** | Independent PDF vector paths |
+| Four raster-only salt-marsh panels (f05–f08) | **100%**, 284/284 (80–96% at a stricter ±0.25%) | Blind expert re-digitization · *new* |
+| Dense daily FLUX panels (f01–f03), default config | 52–64% · challenge cases | Independent PDF vector paths |
+| f02 / f03 with `vertex_step` (Stein, per day) | **95.9% / 92.9%** | Independent PDF vector paths |
+| Stress test: 17 figure types × 13 degradations, held out | 28.3% → **87.1%** with v1.0 options | Synthetic truth |
+
+Lines score the share of samples within 1% of the y-axis range. Missing samples count as misses. Scatter uses one-to-one F1. These are development benchmarks, not a guarantee for arbitrary figures. [Protocol](references/benchmark.md) · [FLUX protocol](references/flux-validation.md) · [Robustness study](references/robustness.md) · [Machine-readable results](benchmarks/results.json)
+
+## Real papers, real failures
+
+The FLUX set contains **8 panels and 12 curves from 2 papers**, including the ones that fail. These are digitization demonstrations, not new-station admissions. NEE, respiration and partitioned photosynthesis keep separate semantics.
+
+<p align="center"><img src="docs/cases/f04/comparison.png" alt="Evidence card for f04: two cumulative NEE curves rebuilt from CSV at 95.39% against PDF vector paths" width="100%"></p>
+
+| Case | Reference | Score | Data |
+|---|---|---:|---|
+| f01 · Peat grassland · daily NEE | PDF vector paths | 52.24% · challenge | [CSV](docs/cases/f01/data.csv) · [card](docs/cases/f01/comparison.png) |
+| f02 · Peat grassland · respiration | PDF vector paths | 63.84% · challenge | [CSV](docs/cases/f02/data.csv) · [card](docs/cases/f02/comparison.png) |
+| f03 · Peat grassland · gross photosynthesis | PDF vector paths | 53.87% · challenge | [CSV](docs/cases/f03/data.csv) · [card](docs/cases/f03/comparison.png) |
+| f04 · Peat grassland · cumulative NEE | PDF vector paths | **95.39%** | [CSV](docs/cases/f04/data.csv) · [card](docs/cases/f04/comparison.png) |
+| f05 · Salt-marsh measured NEE · winter | Blind expert | **100% · 64/64** | [CSV](docs/cases/f05/data.csv) · [card](docs/cases/f05/comparison.png) · [reference](benchmarks/flux/f05/expert_reference.csv) |
+| f06 · Salt-marsh measured NEE · spring | Blind expert | **100% · 74/74** | [CSV](docs/cases/f06/data.csv) · [card](docs/cases/f06/comparison.png) · [reference](benchmarks/flux/f06/expert_reference.csv) |
+| f07 · Salt-marsh measured NEE · summer | Blind expert | **100% · 75/75** | [CSV](docs/cases/f07/data.csv) · [card](docs/cases/f07/comparison.png) · [reference](benchmarks/flux/f07/expert_reference.csv) |
+| f08 · Salt-marsh measured NEE · fall | Blind expert | **100% · 71/71** | [CSV](docs/cases/f08/data.csv) · [card](docs/cases/f08/comparison.png) · [reference](benchmarks/flux/f08/expert_reference.csv) |
+
+The peat-grassland daily series include gap filling, and Reco/GEP are partitioned estimates. They are not labelled as directly measured observations.
+
+### How the raster panels were rated
+
+Mayen et al. (2024) publish Fig. 5 only as a raster, and the author data are available on request only, so f05–f08 and a02 were previously **unscored**. They are now scored against a **blind expert re-digitization**, the standard check when no source data exist:
+
+1. **Blind.** An independent reviewer (a separate AI agent working as a digitization expert) never saw the extractor's configuration, CSV, overlays or scores. It worked only from the full paper figure.
+2. **Independent calibration.** Axis maps were fitted from the figure's own tick marks and gridlines, separately for each panel (fit residuals ≤ 0.36 px; ticks and gridlines agree within 0.03 px).
+3. **Fixed sample hours.** Each panel was sampled at 0.25 h, 0.50 h … 23.75 h. Every pick was verified on ≥ 4× zoomed crops with crosshairs. Positions where the blue line is covered by another line or the legend were marked *hidden* and left empty.
+4. **Same rule as everywhere else.** A sample counts as a hit if the extractor's value lies within 1% of the y-axis range of the expert's value. If the extractor left an expert-visible sample empty, it is a miss. Expert-hidden samples are excluded.
+
+| Panel | Expert-visible | Hits (±1%) | Median error | Max error | Within ±0.25% | Expert-hidden / extractor values there |
+|---|---:|---:|---:|---:|---:|---:|
+| f05 · winter | 64 | **64** | 0.015 | 0.054 | 95.3% | 31 / 23 |
+| f06 · spring | 74 | **74** | 0.019 | 0.116 | 79.7% | 21 / 16 |
+| f07 · summer | 75 | **75** | 0.012 | 0.085 | 96.0% | 20 / 12 |
+| f08 · fall | 71 | **71** | 0.014 | 0.072 | 93.0% | 24 / 15 |
+
+Errors are in µmol m⁻² s⁻¹. The ±1% tolerance is 0.16, and one pixel is 0.028. All 284 expert-visible samples agree, with a median gap of about half a pixel. A perfect score at ±1% is partly a ceiling effect, so the ±0.25% column (about 1 px) shows how close the two digitizations really are. The expert hid 96 positions where a dashed line covers part of the blue stroke. At 66 of them the extractor still reported a value. Each of those values sits on visible blue ink, never on the dashes, but partial cover may shift its centre, so these positions are not scored either way. a02, the AI-assisted route on the same panel, scores **96.88%**: it left 2 of 64 samples empty and got the other 62 right. Plain extraction got all 64.
+
+This measures **agreement between two independent digitizations of the same raster**. It is not accuracy against author data, and it is reported separately from the PDF-vector scores. The reference, calibration and reviewer notes are in [`benchmarks/flux/expert/`](benchmarks/flux/expert/) and in each `benchmarks/flux/f0x/expert_reference.csv`. They are hash-pinned in `provenance.json`, and the reviewer's scripts in that folder regenerate them byte-for-byte.
+
+## v1.0: survives blur, JPEG and skewed scans
+
+Figures in the literature are blurred, JPEG-compressed, rendered at low DPI, colour-shifted in print or scanned at an angle. Four **opt-in** options lift the held-out stress score from **28.3% to 87.1%** (cases ≥ 90%: 72 → 344 of 442). The frozen regression score is unchanged at 98.20%.
+
+| Option | What it does |
+|---|---|
+| `colour_model: "unmix"` | Models pixels as paper + α × ink. Snaps to the observed ink colour, and declared series compete by maximum likelihood. Black/grey axis ink never counts toward a coloured series. |
+| `[x_px, y_px, value]` anchors | Rotation- and shear-aware frame calibration, without resampling the source |
+| `audit_policy: "per_point"` | The scatter audit withholds only the doubtful point |
+| `vertex_step` | Fits one value per declared sample (e.g. per day) by rendering the thick polyline. On f02/f03, Stein days within 1% rise from 52.7%/35.6% to **95.9%/92.9%**. Hidden days stay missing. |
+
+[Protocol, per-case results and limitations](references/robustness.md) · [Configuration](references/configuration.md#degradation-robust-options-opt-in) · `make stress`
+
+## AI-assisted fill-and-extract (optional)
+
+**Mask legends and clutter → colour one target red → verify against original pixels → THU extraction → grid CSV.** The [paper-figure-csv-ai skill](skills/paper-figure-csv-ai/SKILL.md) ships versioned prompts, source/output hashes, reviewed registration and offline replay. The AI only supplies a selection. Every value is measured on the original.
+
+<p align="center"><img src="docs/ai/a02/process.png" alt="Real FLUX: legend mask, AI colouring, source verification, grid and CSV reconstruction" width="100%"></p>
+
+| Case | Model and target | AI-assisted | Direct THU | Process and data |
+|---|---|---:|---:|---|
+| a01 · Same-colour markers and fit | GPT · blue markers | **96.77% F1**, 15/16 | 96.77% | [Process](docs/ai/a01/process.png) · [CSV](docs/ai/a01/data.csv) |
+| a02 · Real salt-marsh NEE (f05) | GPT · blue line apart from band and estimates | **96.88%, 62/64** (blind expert) | 100%, 64/64 | [Process](docs/ai/a02/process.png) · [Grid CSV](docs/ai/a02/grid.csv) |
+| a03 · Real peat-grassland cumulative NEE | Nano Banana Pro · Stein blue line | **97.51%**, 391/401 | 97.51% | [Process](docs/ai/a03/process.png) · [CSV](docs/ai/a03/data.csv) |
+
+One live generation per prompt (APIYI, 2026-10-13). This is neither a model ranking nor evidence that recolouring improves accuracy. In these cases it did not. The scores are excluded from the 11-case regression macro.
+
+<details>
+<summary><b>Prompt A/B, grid extraction and offline replay</b></summary>
+
+<br>
+
+The old instruction "make the target red and keep the rest unchanged" leaves the original red distractors in place. The new prompt specifies **one series, locked geometry, removal of legends and unrelated curves/bands/error bars, preserved calibration marks, and no invented hidden data**. In an A/B on identical input, the red-pixel fraction unsupported by the original target colour fell from **34.81% → 18.87%**. This is a cleanup diagnostic, **not accuracy**, and numeric columns fell from 788 to 759. [New prompt](docs/ai/a02/prompt.txt) · [Legacy prompt](docs/ai/a02/legacy-prompt.txt)
+
+![Old versus new prompt, same input and model](docs/ai/a02/prompt-ab.png)
+
+Line grids sample the nearest original column at fixed x positions and never interpolate across occlusions. The heatmap grid keeps labels, colour calibration and saturated intervals across **32 × 21 = 672** cells, read from the original colours.
+
+![Real-paper heatmap: original, calibrated grid and cell extraction](docs/ai/grid/process.png)
+
+```bash
+python -m pip install -e '.[ai,dev,pdf]'
+python scripts/validate_ai.py --require-90        # free offline replay of saved model outputs
+digitizer grid --config benchmarks/flux/f05/config.json --columns 49 --out runs/line-grid
+digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
+# ai-edit makes paid calls for new figures only when you run it explicitly
+```
+
+[Method, live calls and offline replay](references/ai-workflow.md) · [All AI results](benchmarks/ai/results.json)
+
+</details>
+
+## Use it from your AI agent
+
+The repository root is the skill package ([`SKILL.md`](SKILL.md)).
+
+```bash
+git clone https://github.com/GISWLH/digitizer.git ~/.claude/skills/digitizer   # Claude Code
+git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    # Codex
+```
+
+Then ask:
 
 > Use $digitizer on this paper figure. Review axes, series and legend masks; export CSV and comparison images. Leave occluded data missing, distinguish measured from estimated quantities, and report no accuracy without an independent reference.
 
-## Support and limitations
+## Honest limits
 
 | Input / chart | Support |
 |---|---|
-| PNG / JPEG / PDF panels | Render PDFs first, then review calibration |
-| Lines / scatter | Visible-pixel tracing; fully overlapping or hidden data cannot be recovered |
-| Bars / heatmaps | Inherited THU routes; bars support global rectangular exclusions only, saturated heatmap endpoints remain intervals |
-| Automation | Human or agent visual review; not an unsupervised zero-review extractor |
+| PNG / JPEG / PDF panels | PDFs are rendered first; calibration is always reviewed |
+| Lines / scatter | Visible-pixel tracing. Fully overlapping or hidden data cannot be recovered. |
+| Bars / heatmaps | Inherited THU routes. Bars support only global rectangular exclusions; saturated heatmap ends remain intervals. |
+| Automation | Human or agent visual review. Not an unsupervised zero-review extractor. |
 
-`extraction_error` estimates pixel/calibration uncertainty; it is not measured accuracy. Complex daily series still have substantial errors, documented in public challenge cases.
+`extraction_error` estimates pixel and calibration uncertainty, not measured accuracy. Dense, crossing daily series still have large errors, and they are published as [challenge cases](#real-papers-real-failures) rather than hidden.
 
 ## Contribute
 
-Contribute real paper figures and independent references to improve dense crossings and same-colour series separation.
+The most valuable contribution is a real paper figure **with independent reference values**, especially dense crossings and same-colour series. [Submit a figure](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
-[Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Submit a figure](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml)
+## Cite, sources and licenses
 
-## Visual identity
+```bibtex
+@software{digitizer_2026,
+  author  = {GISWLH},
+  title   = {Digitizer: legend-aware scientific figure digitization},
+  version = {1.0.0},
+  year    = {2026},
+  url     = {https://github.com/GISWLH/digitizer}
+}
+```
 
-<img src="assets/brand/logo.svg" width="72" alt="digitizer pixel logo">
+The software is MIT-licensed, and the core digitization engines come from THU Digitizer. Figure licenses are separate: Mayen et al. (2024) is CC BY 4.0, while the Veenendaal et al. (2007) figures and adapted evidence are **CC BY-NC-SA 2.5**, not MIT. Please cite both the software and the papers whose figures you use. [Figure provenance](benchmarks/SOURCES.md) · [THU attribution](THIRD_PARTY_NOTICES.md) · [CITATION.cff](CITATION.cff) · [Brand artwork](design/README.md)
 
-The banner and logo are pixel art. The mark is a curve and a pink sample point inside capture brackets; the wordmark and small type are hand-drawn bitmap glyphs. [`design/pixel/build.py`](design/pixel/build.py) places every pixel on an integer grid and exports matching SVG and PNG files from it. The banner is schematic: its table is read back from the drawn pixels, and the sample behind the masked legend stays empty. Its numbers are not experimental results. The gallery site keeps its Excalidraw artwork ([design workflow](design/README.md)).
+<div align="center">
 
-[Logo](assets/brand/logo.svg) · [Banner](assets/brand/banner.svg) · [Pixel source](design/pixel/build.py)
+<a href="https://star-history.com/#GISWLH/digitizer&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/digitizer&type=Date" alt="Star history" width="560"></a>
 
-## Sources, licenses and citation
+<sub>If digitizer saved you an afternoon of clicking points, a ⭐ helps other researchers find it.</sub>
 
-Software is MIT; the core digitization engines come from THU Digitizer. Figure licenses are separate: Mayen et al. (2024), CC BY 4.0; Veenendaal et al. (2007) figures and adapted evidence, **CC BY-NC-SA 2.5**, not the software’s MIT license. Cite both the software and the papers you use.
-
-[Figure provenance](benchmarks/SOURCES.md) · [THU attribution](THIRD_PARTY_NOTICES.md) · [CITATION.cff](CITATION.cff)
+</div>

@@ -1,8 +1,8 @@
 {
   "id": "f08",
-  "metric": "Unscored: no independent numerical reference",
-  "reference_kind": "none",
-  "accuracy_pct": null,
+  "metric": "Blind expert re-digitization: within 1% y-axis range; missing = miss; expert-hidden positions excluded",
+  "reference_kind": "blind_expert_redigitization",
+  "accuracy_pct": 100.0,
   "source_doi": "10.5194/bg-21-993-2024",
   "license": "CC BY 4.0",
   "input_sha256": "29fa7abae2ead642f1d3fce3850d4f56efc71ec57e3d0fe51115a3fddeb11d9d",
@@ -10,5 +10,18 @@
   "config_sha256": "2d21d0e2400602fee59219f3f0b8f894d9a6887d097f01e355be9aeea5470ac6",
   "numeric_rows": 800,
   "source_data_semantics": "Seasonal diurnal mean of measured eddy-covariance NEE, 2020. Blue shaded area is standard deviation; it is not extracted as data.",
-  "accuracy_note": "Authors provide raw data on request. No independent reference available; do not assign accuracy from pixel support or visual similarity."
+  "expected": 71,
+  "matched": 71,
+  "extracted": 71,
+  "coverage_pct": 100.0,
+  "nmae_pct": 0.10185899232112831,
+  "median_abs_error": 0.01411900409173128,
+  "max_abs_error": 0.07215036077112646,
+  "strict_quarter_pct_hits": 66,
+  "tolerance": 0.16027954814540238,
+  "expert_hidden": 24,
+  "values_where_expert_hidden": 15,
+  "expert_median_uncertainty": 0.0761,
+  "reference_sha256": "a880d67cd90c7985a473b3d650af08ecb0cf11b804edb4a9aafd49fdac9f7ed8",
+  "accuracy_note": "Author data are available on request only. Scored against a blind expert re-digitization of the same raster (benchmarks/flux/expert/NOTES.md): agreement between two independent digitizations, not accuracy against author data. Do not assign accuracy from pixel support or visual similarity."
 }

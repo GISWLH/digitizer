@@ -68,6 +68,55 @@
     "unit": "umol CO2 m-2 s-1"
   },
   "details": {
+    "calibration": {
+      "model": "separable",
+      "x": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 126.70769230769224,
+            "value": 2.0
+          },
+          {
+            "pixel": 857.7538461538461,
+            "value": 22.0
+          }
+        ],
+        "pixel_slope": 0.027358053790142684,
+        "transformed_intercept": -1.4664758617786973,
+        "residuals_pixels": [
+          1.623248544127329e-13,
+          1.298598835301863e-13
+        ],
+        "rmse_transformed": 4.021398830883446e-15,
+        "max_abs_residual_transformed": 4.440892098500626e-15,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      },
+      "y": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 225.67076923076922,
+            "value": 0.0
+          },
+          {
+            "pixel": 510.67282051282046,
+            "value": -8.0
+          }
+        ],
+        "pixel_slope": -0.02806997340549955,
+        "transformed_intercept": 6.334572490706321,
+        "residuals_pixels": [
+          9.49247518196199e-14,
+          2.2149108757911313e-13
+        ],
+        "rmse_transformed": 4.782987168225453e-15,
+        "max_abs_residual_transformed": 6.217248937900877e-15,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      }
+    },
     "measured_NEE": {
       "status": "extracted",
       "path": [

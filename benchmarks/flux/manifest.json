@@ -58,7 +58,7 @@
     "title_ja": "塩性湿地の実測 NEE · 冬季",
     "kind": "line",
     "group": "flux",
-    "reference_kind": "none",
+    "reference_kind": "blind_expert_redigitization",
     "ylim": [
       -12,
       4
@@ -71,7 +71,7 @@
     "title_ja": "塩性湿地の実測 NEE · 春季",
     "kind": "line",
     "group": "flux",
-    "reference_kind": "none",
+    "reference_kind": "blind_expert_redigitization",
     "ylim": [
       -12,
       4
@@ -84,7 +84,7 @@
     "title_ja": "塩性湿地の実測 NEE · 夏季",
     "kind": "line",
     "group": "flux",
-    "reference_kind": "none",
+    "reference_kind": "blind_expert_redigitization",
     "ylim": [
       -12,
       4
@@ -97,7 +97,7 @@
     "title_ja": "塩性湿地の実測 NEE · 秋季",
     "kind": "line",
     "group": "flux",
-    "reference_kind": "none",
+    "reference_kind": "blind_expert_redigitization",
     "ylim": [
       -12,
       4

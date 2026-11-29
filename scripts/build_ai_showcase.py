@@ -71,7 +71,8 @@ def main():
             for name in ['grid.csv','grid-overlay.png']:shutil.copyfile(run/name,dest/name)
             last=('Fixed-column grid','49 positions; missing source columns stay empty',dest/'grid-overlay.png')
         else:last=('Accepted markers','Original shapes first; AI cannot invent a dot',dest/'overlay.png')
-        score='UNSCORED / no independent reference' if m['accuracy_pct'] is None else f"{m['accuracy_pct']:.2f}% / {('one-to-one F1' if cid=='a01' else 'within 1% y-axis range')}"
+        rule='one-to-one F1' if cid=='a01' else 'within 1% y-axis range of a blind expert re-digitization' if manifest[cid]['reference_kind']=='expert' else 'within 1% y-axis range'
+        score='UNSCORED / no independent reference' if m['accuracy_pct'] is None else f"{m['accuracy_pct']:.2f}% / {rule}"
         board(dest/'process.png',f"{'Nano Banana Pro' if cid=='a03' else 'GPT image 2.5'}  /  fill, verify, extract",score+"  |  one live capture, offline replay",[
             ('Original figure','Immutable source; scientific values come from here',dest/'original.png'),
             ('Precise exclusions','Legend/annotation masks applied before the request',dest/'legend-overlay.png'),

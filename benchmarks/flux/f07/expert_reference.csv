@@ -1,0 +1,96 @@
+hour,flux_umol_m2_s,visible,pixel_x,pixel_y,uncertainty_umol,note
+0.25,,hidden,179.13,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (both partly covered (eff 0.8/4.7) | both partly covered (eff 0.3/4.8))"
+0.50,,hidden,188.27,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (no blue pixels in column | bottom partly covered (eff 0.4/5.0))"
+0.75,,hidden,197.40,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 3.6/4.8) | bottom partly covered (eff 3.2/4.8))"
+1.00,2.0706,visible,206.54,816.95,0.0676,
+1.25,1.9634,visible,215.67,820.76,0.0710,
+1.50,,hidden,224.80,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (top partly covered (eff 3.0/4.7) | top partly covered (eff 3.0/4.7))"
+1.75,,hidden,233.94,,,hidden: blue line fully under red NEE_marsh dash
+2.00,,hidden,243.07,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (both partly covered (eff 1.0/4.7) | top partly covered (eff 1.3/4.7))"
+2.25,1.8900,visible,252.21,823.37,0.0762,"visible; top edge touches dashed line, edge AA partly lost (visible/expected thickness col 252: 4.9/5.0 px); uncertainty widened"
+2.50,1.8293,visible,261.34,825.54,0.0811,
+2.75,1.6716,visible,270.48,831.15,0.0672,
+3.00,1.5955,visible,279.61,833.86,0.0717,
+3.25,1.5638,visible,288.74,834.98,0.0661,
+3.50,1.5151,visible,297.88,836.72,0.0676,
+3.75,1.5421,visible,307.01,835.76,0.0803,
+4.00,1.5668,visible,316.15,834.88,0.0666,
+4.25,1.3641,visible,325.28,842.09,0.0790,
+4.50,1.3538,visible,334.42,842.46,0.0677,
+4.75,1.2552,visible,343.55,845.97,0.1069,
+5.00,1.1029,visible,352.69,851.39,0.0663,
+5.25,1.0297,visible,361.82,853.99,0.0781,
+5.50,,hidden,370.95,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (no blue pixels in column | bottom partly covered (eff 1.1/5.4))"
+5.75,0.5921,visible,380.09,869.57,0.1273,
+6.00,,hidden,389.22,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 2.8/8.9) | bottom partly covered (eff 3.6/9.0))"
+6.25,,hidden,398.36,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 9.1/13.2) | bottom partly covered (eff 9.6/12.7))"
+6.50,-0.7520,visible,407.49,917.41,0.1055,"visible; bottom edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 407: 9.8/9.0, col 408: 7.2/4.7 px); uncertainty widened"
+6.75,-0.9746,visible,416.63,925.33,0.1374,
+7.00,-1.4804,visible,425.76,943.33,0.1446,
+7.25,-1.9777,visible,434.89,961.04,0.1537,
+7.50,-2.6155,visible,444.03,983.73,0.1440,
+7.75,-3.0934,visible,453.16,1000.74,0.1953,
+8.00,-3.5677,visible,462.30,1017.62,0.0855,
+8.25,-3.8802,visible,471.43,1028.75,0.1351,
+8.50,-4.3849,visible,480.57,1046.71,0.1580,"visible; bottom edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 480: 10.3/10.4, col 481: 10.9/10.7 px); uncertainty widened"
+8.75,,hidden,489.70,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 1.3/8.4) | bottom partly covered (eff 1.9/7.6))"
+9.00,-5.3232,visible,498.84,1080.10,0.1418,
+9.25,-5.7314,visible,507.97,1094.63,0.0881,"visible; top edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 507: 7.1/6.8, col 508: 7.5/5.6 px); uncertainty widened"
+9.50,-5.8946,visible,517.10,1100.44,0.1337,"visible; top edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 517: 8.8/8.8, col 518: 12.0/9.8 px); uncertainty widened"
+9.75,-6.4411,visible,526.24,1119.89,0.1115,
+10.00,-6.7305,visible,535.37,1130.19,0.1047,
+10.25,-6.9932,visible,544.51,1139.54,0.0728,
+10.50,-6.9404,visible,553.64,1137.66,0.0911,
+10.75,-6.7804,visible,562.78,1131.97,0.0806,
+11.00,-6.8614,visible,571.91,1134.85,0.0859,
+11.25,-7.0745,visible,581.04,1142.44,0.0826,
+11.50,-6.8102,visible,590.18,1133.03,0.0672,
+11.75,-6.8291,visible,599.31,1133.70,0.0793,
+12.00,-6.8106,visible,608.45,1133.04,0.0734,
+12.25,-6.7208,visible,617.58,1129.85,0.1385,"visible; top edge touches dashed line, edge AA partly lost (visible/expected thickness col 617: 11.8/9.3 px); uncertainty widened"
+12.50,-6.4360,visible,626.72,1119.71,0.0799,"visible; bottom edge touches dashed line, edge AA partly lost (visible/expected thickness col 627: 8.0/5.3 px); uncertainty widened"
+12.75,,hidden,635.85,,,hidden after review: bottom of the column run runs straight into the red dash (V tip continues under it); centroid would be biased high
+13.00,-6.1327,visible,644.98,1108.92,0.0732,
+13.25,-6.2051,visible,654.12,1111.49,0.1129,
+13.50,-5.9167,visible,663.25,1101.23,0.0747,
+13.75,-5.5473,visible,672.39,1088.08,0.2033,
+14.00,-4.9641,visible,681.52,1067.33,0.0721,
+14.25,-4.9626,visible,690.66,1067.27,0.1050,
+14.50,-4.6356,visible,699.79,1055.63,0.0808,
+14.75,-4.6983,visible,708.93,1057.86,0.0747,
+15.00,-4.3927,visible,718.06,1046.99,0.1526,
+15.25,-4.1408,visible,727.19,1038.02,0.0687,
+15.50,-4.1966,visible,736.33,1040.01,0.0740,
+15.75,-4.0069,visible,745.46,1033.26,0.0710,
+16.00,-3.5724,visible,754.60,1017.79,0.2290,
+16.25,-3.0652,visible,763.73,999.74,0.0962,
+16.50,-2.9439,visible,772.87,995.42,0.1260,
+16.75,-2.6538,visible,782.00,985.10,0.0999,
+17.00,-2.1293,visible,791.13,966.43,0.1495,
+17.25,-1.8184,visible,800.27,955.36,0.0882,
+17.50,-1.7085,visible,809.40,951.45,0.0872,"visible; bottom edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 809: 5.5/5.4, col 810: 6.2/5.9 px); uncertainty widened"
+17.75,,hidden,818.54,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (top partly covered (eff 2.3/5.9) | bottom partly covered (eff 1.0/22.5))"
+18.00,,hidden,827.67,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (top partly covered (eff 1.3/8.8) | top partly covered (eff 2.5/9.0))"
+18.25,-0.4323,visible,836.81,906.03,0.2120,"visible; top edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 837: 14.4/14.4 px); uncertainty widened"
+18.50,-0.2253,visible,845.94,898.66,0.0794,
+18.75,0.2277,visible,855.08,882.54,0.1288,
+19.00,0.5748,visible,864.21,870.19,0.1209,
+19.25,1.0712,visible,873.34,852.52,0.1427,
+19.50,1.4133,visible,882.48,840.34,0.0928,
+19.75,1.6227,visible,891.61,832.89,0.0682,
+20.00,1.5508,visible,900.75,835.45,0.0665,
+20.25,1.7768,visible,909.88,827.40,0.0956,
+20.50,1.8041,visible,919.02,826.43,0.0686,
+20.75,1.8426,visible,928.15,825.06,0.0740,
+21.00,1.8291,visible,937.28,825.54,0.0698,
+21.25,1.9701,visible,946.42,820.52,0.0824,"visible; top edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 946: 4.2/4.8, col 947: 4.6/4.8 px); uncertainty widened"
+21.50,,hidden,955.55,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (top partly covered (eff 3.4/4.7) | top partly covered (eff 3.4/4.7))"
+21.75,1.9331,visible,964.69,821.84,0.0747,"visible; top edge touches red NEE_marsh dash, edge AA partly lost (visible/expected thickness col 964: 4.7/4.7, col 965: 4.7/4.7 px); uncertainty widened"
+22.00,2.1189,visible,973.82,815.23,0.0699,
+22.25,,hidden,982.96,,,"hidden: blue line partly under black Reco dash, centre not determinable (top partly covered (eff 0.8/4.8) | top partly covered (eff 1.3/4.8))"
+22.50,,hidden,992.09,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (top partly covered (eff 0.3/6.5) | no blue pixels in column)"
+22.75,,hidden,1001.23,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 3.6/4.8) | visible; bottom edge touches red NEE_marsh dash, edge AA partly lost (eff 3.8/4.7 px), uncertainty widened)"
+23.00,,hidden,1010.36,,,"hidden: blue line partly under red NEE_marsh dash, centre not determinable (bottom partly covered (eff 1.5/4.8) | bottom partly covered (eff 1.3/4.7))"
+23.25,2.1013,visible,1019.49,815.85,0.0730,"visible; bottom edge touches dashed line, edge AA partly lost (visible/expected thickness col 1019: 4.7/4.8 px); uncertainty widened"
+23.50,,hidden,1028.63,,,"hidden: blue line partly under black Reco dash, centre not determinable (no blue pixels in column | top partly covered (eff 0.4/8.5))"
+23.75,,hidden,1037.76,,,hidden: blue line fully under red NEE_marsh dash

@@ -97,6 +97,55 @@
     ]
   },
   "details": {
+    "calibration": {
+      "model": "separable",
+      "x": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 122.0,
+            "value": -80.0
+          },
+          {
+            "pixel": 988.0,
+            "value": -40.0
+          }
+        ],
+        "pixel_slope": 0.046189376443418015,
+        "transformed_intercept": -85.63510392609699,
+        "residuals_pixels": [
+          -3.0766500458412336e-13,
+          -1.5383250229206168e-13
+        ],
+        "rmse_transformed": 1.1234667099445444e-14,
+        "max_abs_residual_transformed": 1.4210854715202004e-14,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      },
+      "y": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 687.0,
+            "value": -0.08
+          },
+          {
+            "pixel": 26.0,
+            "value": 0.25
+          }
+        ],
+        "pixel_slope": -0.0004992435703479575,
+        "transformed_intercept": 0.26298033282904687,
+        "residuals_pixels": [
+          1.9458340662653791e-13,
+          -5.559525903615369e-14
+        ],
+        "rmse_transformed": 7.144028522217822e-17,
+        "max_abs_residual_transformed": 9.71445146547012e-17,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      }
+    },
     "target": {
       "status": "extracted",
       "path": [

@@ -65,7 +65,9 @@ Changes: the embedded figure is cropped into four panels; masks, extracted CSV,
 overlays, reconstructions and comparisons are added. Extracted target: blue
 measured NEE only. Other curves are estimates, and the band is standard deviation.
 Author data are available upon request, not provided with this release. These
-four cases have no independent numerical reference and are explicitly unscored.
+four cases are scored against a blind expert re-digitization of the same raster
+(`flux/expert/`), which measures agreement between two digitizations, not accuracy
+against author data.
 No new station admission is made. No endorsement is implied.
 
 ## AI-assisted adaptations added in v0.3.0

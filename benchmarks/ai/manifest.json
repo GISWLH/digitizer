@@ -10,8 +10,8 @@
     "id": "a02",
     "source_case": "f05",
     "title": "GPT · 真实 FLUX 清理与网格",
-    "reference_kind": "none",
-    "metric": "Unscored: no independent numerical reference"
+    "reference_kind": "expert",
+    "metric": "Blind expert re-digitization of f05: within 1% y-axis range; missing = miss; expert-hidden positions excluded"
   },
   {
     "id": "a03",

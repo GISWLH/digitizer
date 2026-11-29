@@ -155,6 +155,55 @@
     "unit": "mmol CO2 m-2 d-1"
   },
   "details": {
+    "calibration": {
+      "model": "separable",
+      "x": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 166.024,
+            "value": 275.0
+          },
+          {
+            "pixel": 1373.236,
+            "value": 635.0
+          }
+        ],
+        "pixel_slope": 0.29820777129452003,
+        "transformed_intercept": 225.49035297859842,
+        "residuals_pixels": [
+          5.718504780816145e-13,
+          0.0
+        ],
+        "rmse_transformed": 1.2058310082691391e-13,
+        "max_abs_residual_transformed": 1.7053025658242404e-13,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      },
+      "y": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 216.20000000000005,
+            "value": 0.0
+          },
+          {
+            "pixel": 60.799999999999955,
+            "value": 750.0
+          }
+        ],
+        "pixel_slope": -4.826254826254828,
+        "transformed_intercept": 1043.436293436293,
+        "residuals_pixels": [
+          -1.8844730220735068e-13,
+          -4.711182555183767e-14
+        ],
+        "rmse_transformed": 6.629024818318272e-13,
+        "max_abs_residual_transformed": 9.094947017729282e-13,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      }
+    },
     "Oukoop": {
       "status": "partial_visible",
       "path": [

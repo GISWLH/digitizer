@@ -11,9 +11,11 @@ held-out benchmark or a claim of eight new observation sites.
   drawing objects, stored in `reference.csv`. The raster extractor receives only
   `input.png` and `config.json`; `validate_flux.py` opens references after extraction.
 - **f05–f08**: Mayen et al. (2024), Fig. 5a–d. Cropped from the PDF's embedded
-  raster image, without recolouring or upscaling. There are no vector paths or
-  independent author values. These panels are **unscored**. Pixel support,
-  completeness and visual plausibility must not be reported as accuracy.
+  raster image, without recolouring or upscaling. There are no vector paths, and
+  author values are available on request only. These panels are scored against a
+  **blind expert re-digitization** (below). That score measures agreement between
+  two independent digitizations of the same raster, not author-data accuracy.
+  Pixel support, completeness and visual plausibility are never reported as accuracy.
 
 ## Frozen scoring rule
 
@@ -34,7 +36,36 @@ No reference-based filling or post-hoc removal of these hard points is permitted
 The current cumulative NEE case scores 95.39%. The three dense daily panels score
 52.24%, 63.84% and 53.87%. They remain visible as challenge cases. All four
 vector-backed cases average 66.33%; do not generalize the successful single-case
-score to this group. Four unscored raster panels are excluded from that mean.
+score to this group. The four expert-scored raster panels are excluded from that mean.
+
+## Blind expert re-digitization (f05–f08, a02)
+
+The reviewer was a separate AI agent briefed as a figure-digitization expert. It
+could read only the full Fig. 5 raster (`context/mayen-figure5.png`) and the
+panels' crop boxes. It never saw extractor configs, CSVs, overlays, reports or
+scores, and did not run this package.
+
+1. Axis maps were fitted per panel from the figure's own tick and gridline pixels,
+   with at least three ticks per axis. Residuals are in `expert/calibration.json`.
+2. The blue measured-NEE line was sampled at 0.25, 0.50, …, 23.75 h, 95 positions
+   per panel. Each pick is the vertical centre of the line in that pixel column.
+3. Each position is `yes` (visible), `hidden` (covered by another line or the
+   legend, or its centre is ambiguous) or `outside` (beyond the curve). Hidden
+   and outside positions have no value. Nothing was interpolated.
+4. Every pick was checked by eye on ≥ 4× zoomed crops with crosshairs and corrected
+   where needed. Corrections and per-pick uncertainty are recorded in `expert/NOTES.md`
+   and the `uncertainty_umol` column.
+
+Scoring happens in data units at the expert's hours. The extractor value is taken
+from the nearest emitted column, which must lie within one column width. A hit
+is within 1% of the calibrated plot's y range. If an expert-visible position has
+no valid extractor value, it is a miss. Expert-hidden positions are excluded, and
+the number of extractor values emitted there is reported as
+`values_where_expert_hidden`. The reference CSVs are pinned by `reference_sha256`
+in each `provenance.json`. a02 is the AI-assisted extraction of the same f05
+raster and uses the f05 reference unchanged.
+
+Current results: f05–f08 score 100% (64/64, 74/74, 75/75, 71/71). Median absolute errors are 0.012–0.019 µmol m⁻² s⁻¹ and maximum errors 0.054–0.116, against a 0.16 tolerance. At a stricter ±0.25% of range, 79.7–96.0% of samples agree (`strict_quarter_pct_hits`). The extractor emitted values at 66 of the 96 expert-hidden positions, all on visible blue ink; these positions are not scored. a02 scores 96.88% (62/64, both misses empty) against direct THU's 100%. The 1% rule is near its ceiling for these clean panels, so report the strict figure alongside it.
 
 ## Scientific semantics and station status
 

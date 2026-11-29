@@ -81,6 +81,55 @@
     ]
   },
   "details": {
+    "calibration": {
+      "model": "separable",
+      "x": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 124.0,
+            "value": 1.0
+          },
+          {
+            "pixel": 988.0,
+            "value": 16.0
+          }
+        ],
+        "pixel_slope": 0.01736111111111112,
+        "transformed_intercept": -1.1527777777777803,
+        "residuals_pixels": [
+          1.0231815394945438e-13,
+          -4.092726157978175e-13
+        ],
+        "rmse_transformed": 5.17892563931115e-15,
+        "max_abs_residual_transformed": 7.105427357601002e-15,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      },
+      "y": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 667.0,
+            "value": 0.25
+          },
+          {
+            "pixel": 101.0,
+            "value": 0.85
+          }
+        ],
+        "pixel_slope": -0.001060070671378092,
+        "transformed_intercept": 0.9570671378091874,
+        "residuals_pixels": [
+          -0.0,
+          1.0473103865630643e-13
+        ],
+        "rmse_transformed": 7.850462293418876e-17,
+        "max_abs_residual_transformed": 1.1102230246251565e-16,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      }
+    },
     "target": {
       "route": "isolated_compact_cores",
       "status": "candidate",

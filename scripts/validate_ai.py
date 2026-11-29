@@ -10,7 +10,7 @@ from digitizer_core.ai_assist import extract
 from digitizer_core.engine import run,save_json
 from digitizer_core.masks import sha256
 from benchmark import score
-from validate_flux import score_vectors
+from validate_flux import score_vectors,score_expert
 
 
 def main():
@@ -42,6 +42,14 @@ def main():
             with path.open() as f:reference=list(csv.DictReader(f))
             result.update(score_vectors(config,rows,reference));result['baseline_accuracy_pct']=score_vectors(config,baseline,reference)['accuracy_pct']
             result['reference_sha256']=sha256(path)
+        elif case['reference_kind']=='expert':
+            # Same raster as the source FLUX case, so its blind expert reference applies unchanged.
+            prov=json.loads((ROOT/'benchmarks/flux'/case['source_case']/'provenance.json').read_text())
+            path=ROOT/'benchmarks/flux'/case['source_case']/'expert_reference.csv'
+            assert sha256(path)==prov['reference_sha256'], 'Expert reference hash mismatch'
+            with path.open() as f:reference=list(csv.DictReader(f))
+            result.update(score_expert(config,rows,reference,meta['series']));result['baseline_accuracy_pct']=score_expert(config,baseline,reference,meta['series'])['accuracy_pct']
+            result['reference_sha256']=prov['reference_sha256'];result['accuracy_note']=prov['accuracy_note']
         else:
             result['accuracy_note']='No independent author numerical data; colour support is not an accuracy measure.'
         if (folder/'legacy').exists():

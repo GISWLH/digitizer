@@ -78,6 +78,55 @@
     "unit": "mol CO2 m-2"
   },
   "details": {
+    "calibration": {
+      "model": "separable",
+      "x": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 184.36,
+            "value": 275.0
+          },
+          {
+            "pixel": 1346.924,
+            "value": 635.0
+          }
+        ],
+        "pixel_slope": 0.30966037138600533,
+        "transformed_intercept": 217.91101393127627,
+        "residuals_pixels": [
+          -7.342679156055159e-13,
+          -3.6713395780275794e-13
+        ],
+        "rmse_transformed": 1.797546735911271e-13,
+        "max_abs_residual_transformed": 2.2737367544323206e-13,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      },
+      "y": {
+        "scale": "linear",
+        "anchors": [
+          {
+            "pixel": 590.8,
+            "value": -10.0
+          },
+          {
+            "pixel": 36.120000000000005,
+            "value": 15.0
+          }
+        ],
+        "pixel_slope": -0.04507103194634745,
+        "transformed_intercept": 16.627965673902064,
+        "residuals_pixels": [
+          -1.5764953786856493e-13,
+          -1.182371534014237e-13
+        ],
+        "rmse_transformed": 6.2803698347351005e-15,
+        "max_abs_residual_transformed": 7.105427357601002e-15,
+        "pixel_uncertainty": 0.5,
+        "fit": "robust_huber_affine_in_transformed_value_space"
+      }
+    },
     "Oukoop": {
       "status": "extracted",
       "path": [

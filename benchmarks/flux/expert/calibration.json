@@ -1,0 +1,898 @@
+{
+ "image": "benchmarks/flux/context/mayen-figure5.png",
+ "image_size": [
+  2066,
+  1356
+ ],
+ "method": "Sub-pixel centroid of neutral-gray darkness (255-mean RGB, saturation<12) over a +/-4 px window, baseline-subtracted. Gridlines measured inside each panel in band-free rows/columns; tick marks measured outside the frames (y ticks x=115-125 for both rows; x ticks y=1311-1319 under the lower panels). Linear least-squares fit.",
+ "panels": {
+  "f05": {
+   "season": "winter (a)",
+   "x_axis": {
+    "unit": "hour of day",
+    "points": [
+     {
+      "pixel_x": 243.117,
+      "hour": 2,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 389.014,
+      "hour": 6,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 535.546,
+      "hour": 10,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 681.376,
+      "hour": 14,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 827.811,
+      "hour": 18,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 973.701,
+      "hour": 22,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 169.954,
+      "hour": 0,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 316.286,
+      "hour": 4,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 462.137,
+      "hour": 8,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 608.703,
+      "hour": 12,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 754.618,
+      "hour": 16,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 901.0,
+      "hour": 20,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1046.733,
+      "hour": 24,
+      "source": "minor_gridline"
+     }
+    ],
+    "map": "hour = slope*pixel_x + intercept",
+    "slope_value_per_px": 0.027369179715544777,
+    "intercept_value": -4.653083450123108,
+    "px_per_unit": 36.5374487066572,
+    "residuals_value": [
+     -0.00084,
+     0.00608,
+     -0.00438,
+     0.00438,
+     -0.00341,
+     0.0037,
+     0.00159,
+     -0.0034,
+     0.00478,
+     -0.00661,
+     -0.00019,
+     -0.00655,
+     0.00487
+    ],
+    "residuals_px": [
+     -0.031,
+     0.222,
+     -0.16,
+     0.16,
+     -0.125,
+     0.135,
+     0.058,
+     -0.124,
+     0.174,
+     -0.242,
+     -0.007,
+     -0.239,
+     0.178
+    ],
+    "max_abs_residual_px": 0.242,
+    "rms_residual_px": 0.16
+   },
+   "y_axis": {
+    "unit": "umol CO2 m-2 s-1",
+    "points": [
+     {
+      "pixel_y": 82.762,
+      "flux": 4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 225.0,
+      "flux": 0,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 367.36,
+      "flux": -4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 510.191,
+      "flux": -8,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 154.12,
+      "flux": 2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 296.584,
+      "flux": -2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 438.739,
+      "flux": -6,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 580.916,
+      "flux": -10,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 82.739,
+      "flux": 4,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 225.013,
+      "flux": 0,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 367.366,
+      "flux": -4,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 510.199,
+      "flux": -8,
+      "source": "tick_mark"
+     }
+    ],
+    "map": "flux = slope*pixel_y + intercept",
+    "slope_value_per_px": -0.028089318646414584,
+    "intercept_value": 6.324226777154719,
+    "px_per_unit": -35.60072113488746,
+    "residuals_value": [
+     0.00049,
+     -0.00414,
+     -0.00534,
+     0.00669,
+     0.00491,
+     0.00662,
+     -0.00034,
+     -0.0067,
+     -0.00016,
+     -0.00375,
+     -0.00518,
+     0.00691
+    ],
+    "residuals_px": [
+     -0.017,
+     0.147,
+     0.19,
+     -0.238,
+     -0.175,
+     -0.236,
+     0.012,
+     0.239,
+     0.006,
+     0.134,
+     0.184,
+     -0.246
+    ],
+    "max_abs_residual_px": 0.246,
+    "rms_residual_px": 0.176,
+    "tick_minus_gridline_px": [
+     -0.023,
+     0.014,
+     0.006,
+     0.008
+    ]
+   }
+  },
+  "f06": {
+   "season": "spring (b)",
+   "x_axis": {
+    "unit": "hour of day",
+    "points": [
+     {
+      "pixel_x": 1223.102,
+      "hour": 2,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1369.672,
+      "hour": 6,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1515.564,
+      "hour": 10,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1661.905,
+      "hour": 14,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1807.791,
+      "hour": 18,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1954.249,
+      "hour": 22,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1149.868,
+      "hour": 0,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1296.294,
+      "hour": 4,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1442.081,
+      "hour": 8,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1588.618,
+      "hour": 12,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1734.568,
+      "hour": 16,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1880.93,
+      "hour": 20,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 2026.849,
+      "hour": 24,
+      "source": "minor_gridline"
+     }
+    ],
+    "map": "hour = slope*pixel_x + intercept",
+    "slope_value_per_px": 0.02736462823554683,
+    "intercept_value": -31.47080335628872,
+    "px_per_unit": 36.5435258755313,
+    "residuals_value": [
+     0.00106,
+     -0.00977,
+     -0.00204,
+     -0.00662,
+     0.00128,
+     -0.0065,
+     0.00508,
+     -0.00179,
+     0.00878,
+     -0.00115,
+     0.005,
+     -0.00015,
+     0.00682
+    ],
+    "residuals_px": [
+     0.039,
+     -0.357,
+     -0.074,
+     -0.242,
+     0.047,
+     -0.238,
+     0.186,
+     -0.065,
+     0.321,
+     -0.042,
+     0.183,
+     -0.005,
+     0.249
+    ],
+    "max_abs_residual_px": 0.357,
+    "rms_residual_px": 0.194
+   },
+   "y_axis": {
+    "unit": "umol CO2 m-2 s-1",
+    "points": [
+     {
+      "pixel_y": 82.762,
+      "flux": 4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 225.002,
+      "flux": 0,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 367.363,
+      "flux": -4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 510.19,
+      "flux": -8,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 154.121,
+      "flux": 2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 296.593,
+      "flux": -2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 438.746,
+      "flux": -6,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 580.917,
+      "flux": -10,
+      "source": "minor_gridline"
+     }
+    ],
+    "map": "flux = slope*pixel_y + intercept",
+    "slope_value_per_px": -0.028096272247413213,
+    "intercept_value": 6.326886335586429,
+    "px_per_unit": -35.59191024325544,
+    "residuals_value": [
+     -0.00159,
+     -0.00517,
+     -0.00534,
+     0.00754,
+     0.00334,
+     0.00627,
+     0.00024,
+     -0.00528
+    ],
+    "residuals_px": [
+     0.057,
+     0.184,
+     0.19,
+     -0.268,
+     -0.119,
+     -0.223,
+     -0.009,
+     0.188
+    ],
+    "max_abs_residual_px": 0.268,
+    "rms_residual_px": 0.175
+   }
+  },
+  "f07": {
+   "season": "summer (c)",
+   "x_axis": {
+    "unit": "hour of day",
+    "points": [
+     {
+      "pixel_x": 243.117,
+      "hour": 2,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 389.014,
+      "hour": 6,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 535.547,
+      "hour": 10,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 681.382,
+      "hour": 14,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 827.811,
+      "hour": 18,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 973.7,
+      "hour": 22,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 169.953,
+      "hour": 0,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 316.286,
+      "hour": 4,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 462.137,
+      "hour": 8,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 608.677,
+      "hour": 12,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 754.622,
+      "hour": 16,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 900.997,
+      "hour": 20,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1046.742,
+      "hour": 24,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 243.102,
+      "hour": 2,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 388.994,
+      "hour": 6,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 535.535,
+      "hour": 10,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 681.394,
+      "hour": 14,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 827.811,
+      "hour": 18,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 973.68,
+      "hour": 22,
+      "source": "tick_mark"
+     }
+    ],
+    "map": "hour = slope*pixel_x + intercept",
+    "slope_value_per_px": 0.02736915034555027,
+    "intercept_value": -4.6526905947530945,
+    "px_per_unit": 36.53748791520603,
+    "residuals_value": [
+     -0.00123,
+     0.00571,
+     -0.00478,
+     0.00386,
+     -0.00379,
+     0.00334,
+     0.00121,
+     -0.00379,
+     0.0044,
+     -0.00628,
+     -0.00068,
+     -0.00684,
+     0.00426,
+     -0.0008,
+     0.00627,
+     -0.00445,
+     0.0035,
+     -0.00379,
+     0.00388
+    ],
+    "residuals_px": [
+     -0.045,
+     0.209,
+     -0.175,
+     0.141,
+     -0.138,
+     0.122,
+     0.044,
+     -0.139,
+     0.161,
+     -0.229,
+     -0.025,
+     -0.25,
+     0.156,
+     -0.029,
+     0.229,
+     -0.163,
+     0.128,
+     -0.139,
+     0.142
+    ],
+    "max_abs_residual_px": 0.25,
+    "rms_residual_px": 0.154,
+    "tick_minus_gridline_px": [
+     -0.016,
+     -0.02,
+     -0.012,
+     0.013,
+     0.0,
+     -0.02
+    ]
+   },
+   "y_axis": {
+    "unit": "umol CO2 m-2 s-1",
+    "points": [
+     {
+      "pixel_y": 748.368,
+      "flux": 4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 890.672,
+      "flux": 0,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 1032.938,
+      "flux": -4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 1175.266,
+      "flux": -8,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 819.321,
+      "flux": 2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 961.584,
+      "flux": -2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 1104.543,
+      "flux": -6,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 1246.681,
+      "flux": -10,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 748.388,
+      "flux": 4,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 890.684,
+      "flux": 0,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 1032.945,
+      "flux": -4,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_y": 1175.271,
+      "flux": -8,
+      "source": "tick_mark"
+     }
+    ],
+    "map": "flux = slope*pixel_y + intercept",
+    "slope_value_per_px": -0.028096495248784933,
+    "intercept_value": 25.02397454025131,
+    "px_per_unit": -35.59162775091125,
+    "residuals_value": [
+     0.00254,
+     0.00078,
+     -0.00204,
+     -0.00313,
+     -0.00391,
+     -0.00684,
+     0.00981,
+     0.00338,
+     0.00311,
+     0.00113,
+     -0.00185,
+     -0.00298
+    ],
+    "residuals_px": [
+     -0.09,
+     -0.028,
+     0.072,
+     0.111,
+     0.139,
+     0.244,
+     -0.349,
+     -0.12,
+     -0.111,
+     -0.04,
+     0.066,
+     0.106
+    ],
+    "max_abs_residual_px": 0.349,
+    "rms_residual_px": 0.15,
+    "tick_minus_gridline_px": [
+     0.02,
+     0.012,
+     0.007,
+     0.005
+    ]
+   }
+  },
+  "f08": {
+   "season": "fall (d)",
+   "x_axis": {
+    "unit": "hour of day",
+    "points": [
+     {
+      "pixel_x": 1223.103,
+      "hour": 2,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1369.671,
+      "hour": 6,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1515.562,
+      "hour": 10,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1661.905,
+      "hour": 14,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1807.79,
+      "hour": 18,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1954.25,
+      "hour": 22,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_x": 1149.87,
+      "hour": 0,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1296.29,
+      "hour": 4,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1442.08,
+      "hour": 8,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1588.621,
+      "hour": 12,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1734.565,
+      "hour": 16,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1880.928,
+      "hour": 20,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 2026.848,
+      "hour": 24,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_x": 1223.091,
+      "hour": 2,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 1369.676,
+      "hour": 6,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 1515.537,
+      "hour": 10,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 1661.903,
+      "hour": 14,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 1807.76,
+      "hour": 18,
+      "source": "tick_mark"
+     },
+     {
+      "pixel_x": 1954.224,
+      "hour": 22,
+      "source": "tick_mark"
+     }
+    ],
+    "map": "hour = slope*pixel_x + intercept",
+    "slope_value_per_px": 0.02736436305613234,
+    "intercept_value": -31.47142237574917,
+    "px_per_unit": 36.54388000731851,
+    "residuals_value": [
+     0.00198,
+     -0.00877,
+     -0.00098,
+     -0.00556,
+     0.00239,
+     -0.00538,
+     0.00597,
+     -0.00074,
+     0.00983,
+     -0.00018,
+     0.00615,
+     0.00103,
+     0.00803,
+     0.00232,
+     -0.0089,
+     -0.00027,
+     -0.00551,
+     0.00323,
+     -0.00467
+    ],
+    "residuals_px": [
+     0.073,
+     -0.32,
+     -0.036,
+     -0.203,
+     0.087,
+     -0.197,
+     0.218,
+     -0.027,
+     0.359,
+     -0.007,
+     0.225,
+     0.038,
+     0.293,
+     0.085,
+     -0.325,
+     -0.01,
+     -0.201,
+     0.118,
+     -0.171
+    ],
+    "max_abs_residual_px": 0.359,
+    "rms_residual_px": 0.193,
+    "tick_minus_gridline_px": [
+     -0.012,
+     0.005,
+     -0.026,
+     -0.002,
+     -0.031,
+     -0.026
+    ]
+   },
+   "y_axis": {
+    "unit": "umol CO2 m-2 s-1",
+    "points": [
+     {
+      "pixel_y": 748.37,
+      "flux": 4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 890.674,
+      "flux": 0,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 1032.94,
+      "flux": -4,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 1175.265,
+      "flux": -8,
+      "source": "major_gridline"
+     },
+     {
+      "pixel_y": 819.312,
+      "flux": 2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 961.595,
+      "flux": -2,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 1104.521,
+      "flux": -6,
+      "source": "minor_gridline"
+     },
+     {
+      "pixel_y": 1246.69,
+      "flux": -10,
+      "source": "minor_gridline"
+     }
+    ],
+    "map": "flux = slope*pixel_y + intercept",
+    "slope_value_per_px": -0.028089423166632908,
+    "intercept_value": 25.01697644068721,
+    "px_per_unit": -35.60058866526985,
+    "residuals_value": [
+     0.00429,
+     0.00155,
+     -0.00229,
+     -0.00446,
+     -0.00298,
+     -0.00631,
+     0.00837,
+     0.00182
+    ],
+    "residuals_px": [
+     -0.153,
+     -0.055,
+     0.081,
+     0.159,
+     0.106,
+     0.225,
+     -0.298,
+     -0.065
+    ],
+    "max_abs_residual_px": 0.298,
+    "rms_residual_px": 0.163
+   }
+  }
+ }
+}
