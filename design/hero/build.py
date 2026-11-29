@@ -34,7 +34,7 @@ def load():
 
 def frame(base,scale,config,px,py,hours,flux,scan,step,table,final=False):
     canvas=Image.new('RGB',(W,H),PAPER);d=ImageDraw.Draw(canvas,'RGBA')
-    d.text((FX,34),'digitizer',font=SANS(30,'bold'),fill=INK)
+    d.text((FX,34),'plotback',font=SANS(30,'bold'),fill=INK)
     d.text((FX+150,46),'real paper figure  ·  Mayen et al. (2024) Fig. 5a  ·  CC BY 4.0',font=MONO(14),fill=MUTED)
     x=FX
     for i,name in enumerate(STEPS):

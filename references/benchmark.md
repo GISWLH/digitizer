@@ -1,7 +1,7 @@
 # Accuracy protocol
 
 The primary suite contains **all 11 frozen line/scatter cases** from the local
-Digitizer benchmark: eight synthetic fixtures and three manuscript panels.
+Plotback benchmark: eight synthetic fixtures and three manuscript panels.
 Configs are visually assisted and development-tuned. They are not a held-out
 publication sample, and the scores do not measure autonomous OCR/legend detection.
 

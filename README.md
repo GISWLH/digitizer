@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="assets/brand/banner.svg" alt="digitizer — Figures in. Evidence out." width="100%">
+<img src="assets/brand/banner.svg" alt="Plotback — Figures in. Evidence out." width="100%">
 
 ### 把论文图里的曲线读回成数据，看不见的部分如实留空。
 
-[![CI](https://github.com/GISWLH/digitizer/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/digitizer/actions)
-[![Release](https://img.shields.io/github/v/release/GISWLH/digitizer?color=0089de&label=release)](https://github.com/GISWLH/digitizer/releases)
+[![CI](https://github.com/GISWLH/plotback/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/plotback/actions)
+[![Release](https://img.shields.io/github/v/release/GISWLH/plotback?color=0089de&label=release)](https://github.com/GISWLH/plotback/releases)
 ![Python](https://img.shields.io/badge/python-3.11%2B-142723)
 ![License](https://img.shields.io/badge/software-MIT-d9f99d)
 [![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-f54a8b)](SKILL.md)
-[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/digitizer/)
+[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/plotback/)
 
 **简体中文** · [English](README.en.md) · [日本語](README.ja.md)
 
-[交互画廊](https://giswlh.github.io/digitizer/) · [快速开始](#快速开始) · [工作原理](#工作原理) · [全部分数](#全部分数包括失败案例) · [Agent 技能](#在-ai-agent-中使用) · [边界](#能力边界)
+[交互画廊](https://giswlh.github.io/plotback/) · [快速开始](#快速开始) · [工作原理](#工作原理) · [全部分数](#全部分数包括失败案例) · [Agent 技能](#在-ai-agent-中使用) · [边界](#能力边界)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 <p align="center"><sub>真实运行：Mayen et al. (2024) Fig. 5a（CC BY 4.0）。动画中每个蓝色采样点和每行 CSV 都来自已发布的 <a href="docs/cases/f05/data.csv">data.csv</a>。</sub></p>
 
-大量已发表的实测数据只以论文图中的曲线形式存在。手工逐点点击太慢；自动描线工具又会悄悄补齐图例和交叉线背后的空白。**digitizer** 只提取看得见的像素，记录每一处缺口，每份 CSV 都附带可供复核的完整证据。既可作为命令行工具使用，也可作为 AI Agent 技能调用；底层基于 [THU Digitizer](https://github.com/Rimagination/thu-digitizer)。
+大量已发表的实测数据只以论文图中的曲线形式存在。手工逐点点击太慢；自动描线工具又会悄悄补齐图例和交叉线背后的空白。**Plotback** 只提取看得见的像素，记录每一处缺口，每份 CSV 都附带可供复核的完整证据。既可作为命令行工具使用，也可作为 AI Agent 技能调用；底层基于 [THU Digitizer](https://github.com/Rimagination/thu-digitizer)。
 
 <table>
 <tr>
@@ -68,8 +68,10 @@ CSV、原图、遮罩、覆盖图、CSV 重绘、并排对比、误差估计和 
 
 ## 快速开始
 
+> Plotback 在 2026 年 11 月之前名为 *digitizer*。命令行、Python 包（`digitizer_core`）和 Agent 技能名暂时仍为 `digitizer`。
+
 ```bash
-git clone https://github.com/GISWLH/digitizer.git && cd digitizer
+git clone https://github.com/GISWLH/plotback.git && cd plotback
 python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 python -m pip install -e '.[dev,pdf]'
 
@@ -213,11 +215,11 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## 在 AI Agent 中使用
 
-仓库根目录就是技能包（[`SKILL.md`](SKILL.md)）。
+仓库根目录就是技能包（[`SKILL.md`](SKILL.md)），技能名暂时仍为 `digitizer`。
 
 ```bash
-git clone https://github.com/GISWLH/digitizer.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
 ```
 
 然后这样提问：
@@ -237,17 +239,17 @@ git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    #
 
 ## 参与项目
 
-最有价值的贡献是**附带独立参考值**的真实论文图，尤其是密集交叉曲线和同色系列。[提交论文图](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+最有价值的贡献是**附带独立参考值**的真实论文图，尤其是密集交叉曲线和同色系列。[提交论文图](https://github.com/GISWLH/plotback/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## 引用、来源与许可
 
 ```bibtex
-@software{digitizer_2026,
+@software{plotback_2026,
   author  = {GISWLH},
-  title   = {Digitizer: legend-aware scientific figure digitization},
+  title   = {Plotback: legend-aware scientific figure digitization},
   version = {1.0.0},
   year    = {2026},
-  url     = {https://github.com/GISWLH/digitizer}
+  url     = {https://github.com/GISWLH/plotback}
 }
 ```
 
@@ -255,8 +257,8 @@ git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    #
 
 <div align="center">
 
-<a href="https://star-history.com/#GISWLH/digitizer&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/digitizer&type=Date" alt="Star history" width="560"></a>
+<a href="https://star-history.com/#GISWLH/plotback&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/plotback&type=Date" alt="Star history" width="560"></a>
 
-<sub>如果 digitizer 帮你省下了一下午逐点点击的时间，点个 ⭐ 能帮助更多研究者找到它。</sub>
+<sub>如果 Plotback 帮你省下了一下午逐点点击的时间，点个 ⭐ 能帮助更多研究者找到它。</sub>
 
 </div>

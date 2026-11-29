@@ -33,7 +33,7 @@ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListen
 }));
 document.getElementById('close-viewer').addEventListener('click',()=>modal.close());
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('git clone https://github.com/GISWLH/digitizer.git');e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制',1800)}catch{e.target.textContent='请选中复制'}});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText('git clone https://github.com/GISWLH/plotback.git');e.target.textContent='已复制';setTimeout(()=>e.target.textContent='复制',1800)}catch{e.target.textContent='请选中复制'}});
 init();
 
 async function initAi(){

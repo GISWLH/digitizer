@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="assets/brand/banner.svg" alt="digitizer — Figures in. Evidence out." width="100%">
+<img src="assets/brand/banner.svg" alt="Plotback — Figures in. Evidence out." width="100%">
 
 ### Read the numbers back out of scientific figures, and leave what you can't see empty.
 
-[![CI](https://github.com/GISWLH/digitizer/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/digitizer/actions)
-[![Release](https://img.shields.io/github/v/release/GISWLH/digitizer?color=0089de&label=release)](https://github.com/GISWLH/digitizer/releases)
+[![CI](https://github.com/GISWLH/plotback/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/plotback/actions)
+[![Release](https://img.shields.io/github/v/release/GISWLH/plotback?color=0089de&label=release)](https://github.com/GISWLH/plotback/releases)
 ![Python](https://img.shields.io/badge/python-3.11%2B-142723)
 ![License](https://img.shields.io/badge/software-MIT-d9f99d)
 [![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-f54a8b)](SKILL.md)
-[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/digitizer/)
+[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/plotback/)
 
 [简体中文](README.md) · **English** · [日本語](README.ja.md)
 
-[Gallery](https://giswlh.github.io/digitizer/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Scores](#every-score-including-the-failures) · [Agent skill](#use-it-from-your-ai-agent) · [Limits](#honest-limits)
+[Gallery](https://giswlh.github.io/plotback/) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Scores](#every-score-including-the-failures) · [Agent skill](#use-it-from-your-ai-agent) · [Limits](#honest-limits)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 <p align="center"><sub>Real run on Mayen et al. (2024), Fig. 5a (CC BY 4.0). Every blue sample and every CSV row comes from the published <a href="docs/cases/f05/data.csv">data.csv</a>.</sub></p>
 
-A large share of published measurements exists only as curves in figures. Clicking points off them by hand is slow. Auto-tracers fill the gaps behind legends and crossing lines without telling you. **digitizer** extracts only the pixels it can see, records every gap, and ships each CSV with the evidence needed to check it. It runs as a CLI or as an AI-agent skill, and is built on [THU Digitizer](https://github.com/Rimagination/thu-digitizer).
+A large share of published measurements exists only as curves in figures. Clicking points off them by hand is slow. Auto-tracers fill the gaps behind legends and crossing lines without telling you. **Plotback** extracts only the pixels it can see, records every gap, and ships each CSV with the evidence needed to check it. It runs as a CLI or as an AI-agent skill, and is built on [THU Digitizer](https://github.com/Rimagination/thu-digitizer).
 
 <table>
 <tr>
@@ -68,8 +68,10 @@ GPT image / Nano Banana can isolate one series. Measurements always come from th
 
 ## Quick start
 
+> Plotback was called *digitizer* until November 2026. The command, the Python package (`digitizer_core`) and the agent-skill name are still `digitizer` for now.
+
 ```bash
-git clone https://github.com/GISWLH/digitizer.git && cd digitizer
+git clone https://github.com/GISWLH/plotback.git && cd plotback
 python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 python -m pip install -e '.[dev,pdf]'
 
@@ -213,11 +215,11 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## Use it from your AI agent
 
-The repository root is the skill package ([`SKILL.md`](SKILL.md)).
+The repository root is the skill package ([`SKILL.md`](SKILL.md)); its skill name is still `digitizer`.
 
 ```bash
-git clone https://github.com/GISWLH/digitizer.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
 ```
 
 Then ask:
@@ -237,17 +239,17 @@ Then ask:
 
 ## Contribute
 
-The most valuable contribution is a real paper figure **with independent reference values**, especially dense crossings and same-colour series. [Submit a figure](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+The most valuable contribution is a real paper figure **with independent reference values**, especially dense crossings and same-colour series. [Submit a figure](https://github.com/GISWLH/plotback/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## Cite, sources and licenses
 
 ```bibtex
-@software{digitizer_2026,
+@software{plotback_2026,
   author  = {GISWLH},
-  title   = {Digitizer: legend-aware scientific figure digitization},
+  title   = {Plotback: legend-aware scientific figure digitization},
   version = {1.0.0},
   year    = {2026},
-  url     = {https://github.com/GISWLH/digitizer}
+  url     = {https://github.com/GISWLH/plotback}
 }
 ```
 
@@ -255,8 +257,8 @@ The software is MIT-licensed, and the core digitization engines come from THU Di
 
 <div align="center">
 
-<a href="https://star-history.com/#GISWLH/digitizer&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/digitizer&type=Date" alt="Star history" width="560"></a>
+<a href="https://star-history.com/#GISWLH/plotback&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/plotback&type=Date" alt="Star history" width="560"></a>
 
-<sub>If digitizer saved you an afternoon of clicking points, a ⭐ helps other researchers find it.</sub>
+<sub>If Plotback saved you an afternoon of clicking points, a ⭐ helps other researchers find it.</sub>
 
 </div>

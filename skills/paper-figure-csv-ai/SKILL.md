@@ -6,13 +6,13 @@ description: Digitize scientific paper figures with reviewed legend removal, Nan
 # Paper Figure CSV AI
 
 Use an image model to identify a single target series, then measure the original
-figure with Digitizer's THU engines. Generated red pixels are a selection hint,
+figure with Plotback's THU engines. Generated red pixels are a selection hint,
 not observed values. Deliver the source, prompt, raw model output, reviewed
 registration, original-pixel mask, CSV, grid and comparison together.
 
 ## Setup and route
 
-Install the [Digitizer repository](https://github.com/GISWLH/digitizer) in an
+Install the [Plotback repository](https://github.com/GISWLH/plotback) in an
 isolated Python environment (`python -m pip install -e '.[ai,pdf]'` from its root).
 Run `digitizer --help` to check availability. The bundled frozen AI cases can be
 replayed with `python scripts/validate_ai.py` without credentials or paid calls.

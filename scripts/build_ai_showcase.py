@@ -29,7 +29,7 @@ def board(path,title,subtitle,panels,columns=3):
         im=img if isinstance(img,Image.Image) else Image.open(img).convert('RGB')
         thumb=ImageOps.contain(im,(cellw-28,cellh-105),Image.Resampling.LANCZOS)
         canvas.paste(thumb,(x+(cellw-thumb.width)//2,y+94+(cellh-105-thumb.height)//2))
-    draw.text((margin,canvas.height-28),'digitizer  /  original evidence + model selection + reproducible measurements',font=ImageFont.truetype(FONT,14),fill=MUTED)
+    draw.text((margin,canvas.height-28),'plotback  /  original evidence + model selection + reproducible measurements',font=ImageFont.truetype(FONT,14),fill=MUTED)
     canvas.save(path)
 
 

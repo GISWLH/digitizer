@@ -77,6 +77,6 @@ def render_card(path,original,series,exclusions,meta,score=None,reference=None,f
         handles.append(Rectangle((0,0),1,1,fc=PINK,alpha=.25));names.append('empty by design')
         fig.legend(handles,names,loc='center left',bbox_to_anchor=((pad+pw+gap)/W,(top-ph-.22)/H),ncol=len(names),frameon=False,fontsize=8,handlelength=1.6,columnspacing=1.4,labelcolor=MUTED)
         fig.text(pad/W,(foot*.55)/H,footer,family='monospace',fontsize=7.5,color=MUTED,va='center')
-        fig.text((W-pad)/W,(foot*.55)/H,'digitizer  ·  figures in, evidence out',family='monospace',fontsize=7.5,color=MUTED,va='center',ha='right')
+        fig.text((W-pad)/W,(foot*.55)/H,'plotback  ·  figures in, evidence out',family='monospace',fontsize=7.5,color=MUTED,va='center',ha='right')
         fig.savefig(path,facecolor=PAPER);plt.close(fig)
     return gaps

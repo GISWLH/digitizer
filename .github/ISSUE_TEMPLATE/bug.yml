@@ -17,6 +17,6 @@ body:
   - type: textarea
     id: environment
     attributes:
-      label: OS, Python version and Digitizer version
+      label: OS, Python version and Plotback version
     validations:
       required: true

@@ -2,8 +2,8 @@
 
 Useful contributions are real paper figures with reviewable calibration,
 independent numerical references, and a clear description of a failure.
-Start with a [figure case](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml)
-or [bug report](https://github.com/GISWLH/digitizer/issues/new?template=bug.yml).
+Start with a [figure case](https://github.com/GISWLH/plotback/issues/new?template=figure.yml)
+or [bug report](https://github.com/GISWLH/plotback/issues/new?template=bug.yml).
 
 ## A reproducible change
 

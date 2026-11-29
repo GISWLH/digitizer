@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this software and the original papers whose figures you use."
 type: software
-title: "Digitizer: legend-aware scientific figure digitization"
+title: "Plotback: legend-aware scientific figure digitization"
 version: 1.0.0
 date-released: 2026-11-28
 authors:
   - name: GISWLH
-repository-code: "https://github.com/GISWLH/digitizer"
-url: "https://giswlh.github.io/digitizer/"
+repository-code: "https://github.com/GISWLH/plotback"
+url: "https://giswlh.github.io/plotback/"
 license: MIT
 abstract: "THU-based scientific figure digitization with reviewed legend masks, auditable CSV, source provenance and openly reported validation. Figure and data licenses are separate from the software license."
 keywords:

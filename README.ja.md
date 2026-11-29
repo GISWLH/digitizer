@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="assets/brand/banner.svg" alt="digitizer — Figures in. Evidence out." width="100%">
+<img src="assets/brand/banner.svg" alt="Plotback — Figures in. Evidence out." width="100%">
 
 ### 論文の図から数値を読み戻す。見えない部分は、空のまま残す。
 
-[![CI](https://github.com/GISWLH/digitizer/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/digitizer/actions)
-[![Release](https://img.shields.io/github/v/release/GISWLH/digitizer?color=0089de&label=release)](https://github.com/GISWLH/digitizer/releases)
+[![CI](https://github.com/GISWLH/plotback/actions/workflows/test.yml/badge.svg)](https://github.com/GISWLH/plotback/actions)
+[![Release](https://img.shields.io/github/v/release/GISWLH/plotback?color=0089de&label=release)](https://github.com/GISWLH/plotback/releases)
 ![Python](https://img.shields.io/badge/python-3.11%2B-142723)
 ![License](https://img.shields.io/badge/software-MIT-d9f99d)
 [![Agent skill](https://img.shields.io/badge/agent%20skill-Claude%20Code%20%7C%20Codex-f54a8b)](SKILL.md)
-[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/digitizer/)
+[![Gallery](https://img.shields.io/badge/live-evidence%20gallery-0089de)](https://giswlh.github.io/plotback/)
 
 [简体中文](README.md) · [English](README.en.md) · **日本語**
 
-[ギャラリー](https://giswlh.github.io/digitizer/) · [クイックスタート](#クイックスタート) · [仕組み](#仕組み) · [全スコア](#全スコア失敗例も含めて) · [エージェント](#ai-エージェントから使う) · [制約](#できないこと)
+[ギャラリー](https://giswlh.github.io/plotback/) · [クイックスタート](#クイックスタート) · [仕組み](#仕組み) · [全スコア](#全スコア失敗例も含めて) · [エージェント](#ai-エージェントから使う) · [制約](#できないこと)
 
 </div>
 
@@ -21,7 +21,7 @@
 
 <p align="center"><sub>実際の実行例：Mayen et al. (2024) Fig. 5a（CC BY 4.0）。青い標本点と CSV の各行は、公開済みの <a href="docs/cases/f05/data.csv">data.csv</a> そのものです。</sub></p>
 
-公表された実測データの多くは、論文の図の中の曲線としてしか存在しません。手作業で点を拾うのは遅く、自動トレーサーは凡例や交差線の裏の空白を黙って埋めてしまいます。**digitizer** は見えている画素だけを抽出し、すべての欠損を記録します。CSV には、検証に必要な証拠一式が必ず付きます。CLI としても AI エージェントのスキルとしても使え、基盤は [THU Digitizer](https://github.com/Rimagination/thu-digitizer) です。
+公表された実測データの多くは、論文の図の中の曲線としてしか存在しません。手作業で点を拾うのは遅く、自動トレーサーは凡例や交差線の裏の空白を黙って埋めてしまいます。**Plotback** は見えている画素だけを抽出し、すべての欠損を記録します。CSV には、検証に必要な証拠一式が必ず付きます。CLI としても AI エージェントのスキルとしても使え、基盤は [THU Digitizer](https://github.com/Rimagination/thu-digitizer) です。
 
 <table>
 <tr>
@@ -68,8 +68,10 @@ GPT image / Nano Banana で 1 系列だけを分離できます。測定値は�
 
 ## クイックスタート
 
+> Plotback は 2026 年 11 月まで *digitizer* という名前でした。コマンド、Python パッケージ（`digitizer_core`）、エージェントスキル名は当面 `digitizer` のままです。
+
 ```bash
-git clone https://github.com/GISWLH/digitizer.git && cd digitizer
+git clone https://github.com/GISWLH/plotback.git && cd plotback
 python3 -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 python -m pip install -e '.[dev,pdf]'
 
@@ -213,11 +215,11 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## AI エージェントから使う
 
-リポジトリのルートがスキルパッケージです（[`SKILL.md`](SKILL.md)）。
+リポジトリのルートがスキルパッケージです（[`SKILL.md`](SKILL.md)）。スキル名は当面 `digitizer` のままです。
 
 ```bash
-git clone https://github.com/GISWLH/digitizer.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
 ```
 
 あとは次のように依頼します：
@@ -237,17 +239,17 @@ git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    #
 
 ## 貢献
 
-最も価値のある貢献は、**独立した参照値付き**の実際の論文図です。特に密な交差曲線と同色の系列を歓迎します。[図を投稿](https://github.com/GISWLH/digitizer/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+最も価値のある貢献は、**独立した参照値付き**の実際の論文図です。特に密な交差曲線と同色の系列を歓迎します。[図を投稿](https://github.com/GISWLH/plotback/issues/new?template=figure.yml) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## 引用・出典・ライセンス
 
 ```bibtex
-@software{digitizer_2026,
+@software{plotback_2026,
   author  = {GISWLH},
-  title   = {Digitizer: legend-aware scientific figure digitization},
+  title   = {Plotback: legend-aware scientific figure digitization},
   version = {1.0.0},
   year    = {2026},
-  url     = {https://github.com/GISWLH/digitizer}
+  url     = {https://github.com/GISWLH/plotback}
 }
 ```
 
@@ -255,8 +257,8 @@ git clone https://github.com/GISWLH/digitizer.git ~/.codex/skills/digitizer    #
 
 <div align="center">
 
-<a href="https://star-history.com/#GISWLH/digitizer&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/digitizer&type=Date" alt="Star history" width="560"></a>
+<a href="https://star-history.com/#GISWLH/plotback&Date"><img src="https://api.star-history.com/svg?repos=GISWLH/plotback&type=Date" alt="Star history" width="560"></a>
 
-<sub>digitizer で点を拾う午後が一つ浮いたら、⭐ が他の研究者の目に留まる助けになります。</sub>
+<sub>Plotback で点を拾う午後が一つ浮いたら、⭐ が他の研究者の目に留まる助けになります。</sub>
 
 </div>
