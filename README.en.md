@@ -59,8 +59,8 @@ The repository root is a skill. Ask Claude Code or Codex to "digitize this figur
 </td>
 <td valign="top">
 
-**🎨 AI recolouring, audited**<br>
-GPT image / Nano Banana can isolate one series. Measurements always come from the original pixels, never from the generated image.
+**📐 Line & heatmap grids**<br>
+Sample lines on a fixed x-grid without interpolating gaps, or export calibrated heatmap cells with labels and saturated intervals.
 
 </td>
 </tr>
@@ -143,7 +143,7 @@ The peat-grassland daily series include gap filling, and Reco/GEP are partitione
 
 ### How the raster panels were rated
 
-Mayen et al. (2024) publish Fig. 5 only as a raster, and the author data are available on request only, so f05–f08 and a02 were previously **unscored**. They are now scored against a **blind expert re-digitization**, the standard check when no source data exist:
+Mayen et al. (2024) publish Fig. 5 only as a raster, and the author data are available on request only, so f05–f08 were previously **unscored**. They are now scored against a **blind expert re-digitization**, the standard check when no source data exist:
 
 1. **Blind.** An independent reviewer (a separate AI agent working as a digitization expert) never saw the extractor's configuration, CSV, overlays or scores. It worked only from the full paper figure.
 2. **Independent calibration.** Axis maps were fitted from the figure's own tick marks and gridlines, separately for each panel (fit residuals ≤ 0.36 px; ticks and gridlines agree within 0.03 px).
@@ -157,7 +157,7 @@ Mayen et al. (2024) publish Fig. 5 only as a raster, and the author data are ava
 | f07 · summer | 75 | **75** | 0.012 | 0.085 | 96.0% | 20 / 12 |
 | f08 · fall | 71 | **71** | 0.014 | 0.072 | 93.0% | 24 / 15 |
 
-Errors are in µmol m⁻² s⁻¹. The ±1% tolerance is 0.16, and one pixel is 0.028. All 284 expert-visible samples agree, with a median gap of about half a pixel. A perfect score at ±1% is partly a ceiling effect, so the ±0.25% column (about 1 px) shows how close the two digitizations really are. The expert hid 96 positions where a dashed line covers part of the blue stroke. At 66 of them the extractor still reported a value. Each of those values sits on visible blue ink, never on the dashes, but partial cover may shift its centre, so these positions are not scored either way. a02, the AI-assisted route on the same panel, scores **96.88%**: it left 2 of 64 samples empty and got the other 62 right. Plain extraction got all 64.
+Errors are in µmol m⁻² s⁻¹. The ±1% tolerance is 0.16, and one pixel is 0.028. All 284 expert-visible samples agree, with a median gap of about half a pixel. A perfect score at ±1% is partly a ceiling effect, so the ±0.25% column (about 1 px) shows how close the two digitizations really are. The expert hid 96 positions where a dashed line covers part of the blue stroke. At 66 of them the extractor still reported a value. Each of those values sits on visible blue ink, never on the dashes, but partial cover may shift its centre, so these positions are not scored either way.
 
 This measures **agreement between two independent digitizations of the same raster**. It is not accuracy against author data, and it is reported separately from the PDF-vector scores. The reference, calibration and reviewer notes are in [`benchmarks/flux/expert/`](benchmarks/flux/expert/) and in each `benchmarks/flux/f0x/expert_reference.csv`. They are hash-pinned in `provenance.json`, and the reviewer's scripts in that folder regenerate them byte-for-byte.
 
@@ -174,44 +174,16 @@ Figures in the literature are blurred, JPEG-compressed, rendered at low DPI, col
 
 [Protocol, per-case results and limitations](references/robustness.md) · [Configuration](references/configuration.md#degradation-robust-options-opt-in) · `make stress`
 
-## AI-assisted fill-and-extract (optional)
+## Fixed-column & heatmap grids
 
-**Mask legends and clutter → colour one target red → verify against original pixels → THU extraction → grid CSV.** The [paper-figure-csv-ai skill](skills/paper-figure-csv-ai/SKILL.md) ships versioned prompts, source/output hashes, reviewed registration and offline replay. The AI only supplies a selection. Every value is measured on the original.
+Line grids sample the nearest original column at fixed x positions and never interpolate across occlusions; missing columns remain empty. Heatmap grids preserve row/column labels, colourbar calibration and saturated intervals across **32 × 21 = 672** cells, read directly from original pixel colours.
 
-<p align="center"><img src="docs/ai/a02/process.png" alt="Real FLUX: legend mask, AI colouring, source verification, grid and CSV reconstruction" width="100%"></p>
-
-| Case | Model and target | AI-assisted | Direct THU | Process and data |
-|---|---|---:|---:|---|
-| a01 · Same-colour markers and fit | GPT · blue markers | **96.77% F1**, 15/16 | 96.77% | [Process](docs/ai/a01/process.png) · [CSV](docs/ai/a01/data.csv) |
-| a02 · Real salt-marsh NEE (f05) | GPT · blue line apart from band and estimates | **96.88%, 62/64** (blind expert) | 100%, 64/64 | [Process](docs/ai/a02/process.png) · [Grid CSV](docs/ai/a02/grid.csv) |
-| a03 · Real peat-grassland cumulative NEE | Nano Banana Pro · Stein blue line | **97.51%**, 391/401 | 97.51% | [Process](docs/ai/a03/process.png) · [CSV](docs/ai/a03/data.csv) |
-
-One live generation per prompt (APIYI, 2026-10-13). This is neither a model ranking nor evidence that recolouring improves accuracy. In these cases it did not. The scores are excluded from the 11-case regression macro.
-
-<details>
-<summary><b>Prompt A/B, grid extraction and offline replay</b></summary>
-
-<br>
-
-The old instruction "make the target red and keep the rest unchanged" leaves the original red distractors in place. The new prompt specifies **one series, locked geometry, removal of legends and unrelated curves/bands/error bars, preserved calibration marks, and no invented hidden data**. In an A/B on identical input, the red-pixel fraction unsupported by the original target colour fell from **34.81% → 18.87%**. This is a cleanup diagnostic, **not accuracy**, and numeric columns fell from 788 to 759. [New prompt](docs/ai/a02/prompt.txt) · [Legacy prompt](docs/ai/a02/legacy-prompt.txt)
-
-![Old versus new prompt, same input and model](docs/ai/a02/prompt-ab.png)
-
-Line grids sample the nearest original column at fixed x positions and never interpolate across occlusions. The heatmap grid keeps labels, colour calibration and saturated intervals across **32 × 21 = 672** cells, read from the original colours.
-
-![Real-paper heatmap: original, calibrated grid and cell extraction](docs/ai/grid/process.png)
+<p align="center"><img src="docs/grid/process.png" alt="Real-paper heatmap: original, calibrated grid and cell extraction" width="100%"></p>
 
 ```bash
-python -m pip install -e '.[ai,dev,pdf]'
-python scripts/validate_ai.py --require-90        # free offline replay of saved model outputs
 digitizer grid --config benchmarks/flux/f05/config.json --columns 49 --out runs/line-grid
 digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
-# ai-edit makes paid calls for new figures only when you run it explicitly
 ```
-
-[Method, live calls and offline replay](references/ai-workflow.md) · [All AI results](benchmarks/ai/results.json)
-
-</details>
 
 ## Use it from your AI agent
 

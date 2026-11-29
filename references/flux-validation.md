@@ -38,7 +38,7 @@ The current cumulative NEE case scores 95.39%. The three dense daily panels scor
 vector-backed cases average 66.33%; do not generalize the successful single-case
 score to this group. The four expert-scored raster panels are excluded from that mean.
 
-## Blind expert re-digitization (f05–f08, a02)
+## Blind expert re-digitization (f05–f08)
 
 The reviewer was a separate AI agent briefed as a figure-digitization expert. It
 could read only the full Fig. 5 raster (`context/mayen-figure5.png`) and the
@@ -62,10 +62,9 @@ is within 1% of the calibrated plot's y range. If an expert-visible position has
 no valid extractor value, it is a miss. Expert-hidden positions are excluded, and
 the number of extractor values emitted there is reported as
 `values_where_expert_hidden`. The reference CSVs are pinned by `reference_sha256`
-in each `provenance.json`. a02 is the AI-assisted extraction of the same f05
-raster and uses the f05 reference unchanged.
+in each `provenance.json`.
 
-Current results: f05–f08 score 100% (64/64, 74/74, 75/75, 71/71). Median absolute errors are 0.012–0.019 µmol m⁻² s⁻¹ and maximum errors 0.054–0.116, against a 0.16 tolerance. At a stricter ±0.25% of range, 79.7–96.0% of samples agree (`strict_quarter_pct_hits`). The extractor emitted values at 66 of the 96 expert-hidden positions, all on visible blue ink; these positions are not scored. a02 scores 96.88% (62/64, both misses empty) against direct THU's 100%. The 1% rule is near its ceiling for these clean panels, so report the strict figure alongside it.
+Current results: f05–f08 score 100% (64/64, 74/74, 75/75, 71/71). Median absolute errors are 0.012–0.019 µmol m⁻² s⁻¹ and maximum errors 0.054–0.116, against a 0.16 tolerance. At a stricter ±0.25% of range, 79.7–96.0% of samples agree (`strict_quarter_pct_hits`). The extractor emitted values at 66 of the 96 expert-hidden positions, all on visible blue ink; these positions are not scored. The 1% rule is near its ceiling for these clean panels, so report the strict figure alongside it.
 
 ## Scientific semantics and station status
 

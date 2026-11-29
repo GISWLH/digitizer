@@ -12,9 +12,8 @@ authors = [{name = "GISWLH"}]
 dependencies = ["numpy>=1.26", "scipy>=1.11", "Pillow>=10", "opencv-python-headless>=4.8", "matplotlib>=3.8"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "PyYAML>=6", "openpyxl>=3.1", "requests>=2.31"]
+dev = ["pytest>=8", "PyYAML>=6", "openpyxl>=3.1"]
 pdf = ["PyMuPDF>=1.24"]
-ai = ["requests>=2.31"]
 ocr = ["rapidocr-onnxruntime>=1.3"]
 
 [project.scripts]

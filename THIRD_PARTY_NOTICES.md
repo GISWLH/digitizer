@@ -16,8 +16,9 @@ routes; one CLI and installable skill; reproducible scoring and visual evidence.
 Two imported modules have small marked extensions: `raster_digitizer_core.py`
 and `candidate_digitize_scatter.py`. The other imported files are unchanged.
 
-The adjacent `paper-figure-csv-ai` workflow informed the legend-first review
-design. No API credentials, model-edited images or remote recolouring are needed.
+An earlier `paper-figure-csv-ai` prototype informed the legend-first review
+design; the generative-recolouring route has since been retired. No API
+credentials, model-edited images or remote recolouring are used.
 
 Scientific figures and author workbooks retain their own licenses and attribution;
 the software MIT license does not relicense them. See [case sources](benchmarks/SOURCES.md).

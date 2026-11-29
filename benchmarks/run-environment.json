@@ -18,13 +18,11 @@
     "digitizer_core/_thu/extraction_contract.py": "4722b51576092ab86a34dda2abf8d0de1d220b2cc14d0ad793560d385ac25805",
     "digitizer_core/_thu/legend_regions.py": "b134de30377df2932029cc96d31e22e0a4e8acc005b3909d4312340eb8ce9a5d",
     "digitizer_core/_thu/raster_digitizer_core.py": "880a98c6acd850c13ff08ca0095b090df33dbe63b436e8fe56efbd95ccd272c1",
-    "digitizer_core/ai_assist.py": "05a0b249a0e3eac1ddc0413716a1a936f2ee4d8b35f0a04cd1fdacdd63172c2c",
-    "digitizer_core/ai_provider.py": "f465c6cd77428b087691ea5dd93194bfdc6e485845177a49d2554e573ae246e9",
     "digitizer_core/calibration.py": "cde0d89ac6844760d7f23808a48f9d320eb00e94c14aba849a77706ef0ef185b",
-    "digitizer_core/cli.py": "53f3af0821a9c739bce301d4b9f0dad6a06150a74e597fbff0b17c4ee0939d99",
+    "digitizer_core/cli.py": "c800bd9d868aaf48a3b39ab0562bf7db5b0274ab05bd66de92856aa3a3033410",
     "digitizer_core/colour.py": "2e4026871d1abafd3e0d8f8cbc60873a7883e83a4ce5fd72ee2276ece9dc4d5c",
     "digitizer_core/engine.py": "e1420f8743c5675c6c8b8e566b03dfcc0486a776496de8f531f0d7e3ab2261f0",
-    "digitizer_core/grid.py": "b3ae179903ee8382dc58664062c374861d6d8a117f9fe5e2d4088136e6837065",
+    "digitizer_core/grid.py": "9924b05104b397f48459524416292167ad4c3ff78e8ff62e45a594a515f3b23d",
     "digitizer_core/masks.py": "1308ee3f3ff32df563d80994be0e50fb1a7d58940f423eae3b6f9576f4c07c04",
     "digitizer_core/vertex.py": "fcc32221a28182827b6204df2d53e5ffa37ed7bf4c69df9c178addc82c8de4ac"
   }

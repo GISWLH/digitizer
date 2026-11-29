@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Retire the optional generative-recolouring route (`ai_provider.py`,
+  `ai_assist.py`, `ai-prepare`/`ai-edit`/`ai-extract`, `benchmarks/ai/`,
+  `docs/ai/a01`–`a03` and the `paper-figure-csv-ai` skill). Across the three
+  published cases, model recolouring never exceeded direct extraction (`a02`
+  scored 96.88% against direct extraction's 100%), required paid non-reproducible
+  API calls and registration, and is superseded by v1.0's deterministic
+  `colour_model: "unmix"`. Deterministic `digitizer grid` extraction and the
+  672-cell heatmap demonstration (`docs/grid/`) remain.
 - Rename the project to **Plotback** to avoid confusion with THU Digitizer, which
   it builds on. The repository is now `GISWLH/plotback` and the gallery
   `giswlh.github.io/plotback`. The CLI command, the `digitizer_core` package and the

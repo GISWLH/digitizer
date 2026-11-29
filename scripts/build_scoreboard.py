@@ -14,13 +14,12 @@ STRESS=[('Default reviewed config',28.3),('Opt-in robust options',87.1)]
 def rows():
     load=lambda p:json.loads((ROOT/p).read_text())
     reg=load('benchmarks/results.json');flux={c['id']:c for c in load('benchmarks/flux/results.json')['cases']}
-    ai={c['id']:c for c in load('benchmarks/ai/results.json')['cases']};p01=load('docs/cases/p01/metrics.json')
+    p01=load('docs/cases/p01/metrics.json')
     title={c['id']:c['title_en'] for c in load('benchmarks/flux/manifest.json')}
     groups=[('Frozen regression · 8 synthetic + 3 manuscript tasks',[(f"11 tasks, macro ({sum(c['accuracy_pct']>=90 for c in reg['cases'])}/11 ≥ 90%)",reg['macro_accuracy_pct'])]),
         ('Real paper · author data workbook',[('p01 · Nature Medicine heatmap, 672 cells',p01['accuracy_pct'])]),
-        ('Real paper · independent PDF vector paths',[(f"{c} · {title[c]}",flux[c]['accuracy_pct']) for c in ['f04','f02','f03','f01']]+[('a03 · f04 Stein curve, AI-assisted',ai['a03']['accuracy_pct'])])]
+        ('Real paper · independent PDF vector paths',[(f"{c} · {title[c]}",flux[c]['accuracy_pct']) for c in ['f04','f02','f03','f01']])]
     expert=[(f"{c} · {title[c]}",flux[c]['accuracy_pct']) for c in ['f05','f06','f07','f08'] if flux[c]['accuracy_pct'] is not None]
-    if ai['a02']['accuracy_pct'] is not None:expert.append(('a02 · f05 winter, AI-assisted',ai['a02']['accuracy_pct']))
     if expert:groups.append(('Raster-only paper · blind expert re-digitization',expert))
     groups.append(('Stress · 17 figure types × 13 degradations, held out',STRESS))
     return groups
