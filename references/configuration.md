@@ -77,6 +77,35 @@ blurred, compressed, low-resolution, printed, scanned or rotated; see
   error. `vertex_origin` and `stroke_width` override the defaults. Use it for
   dense, kinked series only; smooth or gappy curves keep the column route.
 
+## Tracking plausibility and same-colour curves (1.1)
+
+- `trace_sanity` (top level, optional): `{"enforce": true}` withholds a line
+  series that fails, as rows with `status: "withheld_trace_sanity"` and no value.
+  Limits default to `min_coverage` 0.25, `min_span_coverage` 0.5,
+  `max_candidates_median` 3, `max_ambiguous_ratio` 0.15, `max_coincident_ratio`
+  0.15; any override is recorded with the verdict. Without `enforce` the
+  verdict is still computed and reported per series.
+- `style` (per series, line): `solid`, `dashed` or `dotted`. Evidence keeps
+  only ink pieces of that elongation class (length²/area), so same-colour curves
+  of different dash patterns stop competing. Works with both colour models.
+- `split_by: "continuity"` (top level, line): all series are traced jointly
+  (at most three); each needs `seed`: `[x_pixel, y_pixel]` on the curve, or a
+  list of such points. Runs are shared only by splitting support, so where curves
+  overlap one of them goes missing rather than riding on the other. Touches
+  whose entry and exit lines do not clearly pick an assignment are reported in
+  `touches`; from such a touch until the curve's next seed its columns count as
+  ambiguous. `joint_parameters` overrides `threshold`, `smoothness`,
+  `momentum`, `gap_penalty`, `max_step`, `share_penalty`, `jump_penalty`.
+
+`report.json` now carries `engine_version`, `engine_git_sha` and
+`extraction_method` (`digitizer_core/<version>[+<short sha>[.dirty]]`).
+
+For helpers that write their own long tables, `digitizer_core.engine.trace_line`
+and `joint_traces` trace with the engine's defaults, `masks.mask_record` /
+`load_mask` bind a standalone exclusions file to the decoded pixels and plot
+bounds (`MaskMismatch.code == "mask_image_mismatch"` otherwise), and
+`timeaxis.day_number` / `iso_day` calibrate daily axes in day numbers.
+
 For bars, a `bar` object supplies THU's `plot_bounds`, `value_axis`
 `[pixel0,value0,pixel1,value1]`, `orientation`, `layout`, `series_colors` and
 `categories` `[[label,centre_pixel], ...]`. For heatmaps, `heatmap` supplies
