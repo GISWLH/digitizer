@@ -15,6 +15,50 @@ def sha256(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def pixel_sha256(image):
+    """Hash of decoded RGB pixels and size: survives PNG re-encoding, not a re-crop or DPI change."""
+    with (Image.open(image) if isinstance(image, (str, Path)) else image.copy()) as im:
+        rgb = im.convert("RGB")
+        return hashlib.sha256(f"{rgb.width}x{rgb.height}:".encode() + rgb.tobytes()).hexdigest()
+
+
+class MaskMismatch(ValueError):
+    """A reviewed mask file belongs to another image or plot frame."""
+    code = "mask_image_mismatch"
+
+
+def mask_record(image_path, plot_bounds, regions, **extra):
+    """Standalone exclusions file bound to one image and one plot frame."""
+    with Image.open(image_path) as im:
+        size = list(im.size)
+    return dict(schema_version=2, image=str(image_path), image_sha256=sha256(image_path),
+                pixel_sha256=pixel_sha256(image_path), image_size=size,
+                plot_bounds=[int(v) for v in plot_bounds], reviewed=True, regions=regions, **extra)
+
+
+def load_mask(path, image_path, plot_bounds):
+    """Regions of a mask file, only if it was reviewed on these pixels and this frame.
+
+    Raises MaskMismatch instead of silently applying a mask drawn on a
+    re-rendered, re-cropped or rescaled image. An unbound (legacy) file has
+    no fingerprint to check, so it is refused too: review it again.
+    """
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
+    pixels, data = record.get("pixel_sha256"), record.get("image_sha256") or record.get("source_png_sha256")
+    if not (pixels or data):
+        raise MaskMismatch(f"{path} records no image fingerprint; review the mask again on this image.")
+    if pixels and pixels != pixel_sha256(image_path) or not pixels and data != sha256(image_path):
+        raise MaskMismatch(f"{path} was reviewed on different pixels than {image_path}.")
+    with Image.open(image_path) as im:
+        if record.get("image_size") not in (None, list(im.size)):
+            raise MaskMismatch(f"{path} image_size {record['image_size']} != {list(im.size)}.")
+    if record.get("plot_bounds") is None or [int(v) for v in record["plot_bounds"]] != [int(v) for v in plot_bounds]:
+        raise MaskMismatch(f"{path} plot_bounds {record.get('plot_bounds')} != {list(plot_bounds)}.")
+    if record.get("reviewed") is not True:
+        raise ValueError(f"{path} is not reviewed.")
+    return record.get("regions", []), record
+
+
 def read_config(path):
     path = Path(path).resolve()
     config = json.loads(path.read_text(encoding="utf-8"))

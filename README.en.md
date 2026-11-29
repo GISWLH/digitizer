@@ -219,7 +219,7 @@ The most valuable contribution is a real paper figure **with independent referen
 @software{plotback_2026,
   author  = {GISWLH},
   title   = {Plotback: legend-aware scientific figure digitization},
-  version = {1.0.0},
+  version = {1.1.0},
   year    = {2026},
   url     = {https://github.com/GISWLH/plotback}
 }

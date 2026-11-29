@@ -6,10 +6,12 @@ from pathlib import Path
 from PIL import Image
 from .masks import propose, region_mask, mask_overlay
 from .engine import run, save_json
+from . import __version__
 
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description="Digitizer · Make figures reusable.")
+    parser.add_argument("--version",action="version",version=f"digitizer_core {__version__}")
     subs=parser.add_subparsers(dest="command",required=True)
     p=subs.add_parser("inspect",help="Create an unreviewed, image-bound calibration config")
     p.add_argument("image",type=Path);p.add_argument("--plot-bounds",required=True,help="left,top,right,bottom")
@@ -22,9 +24,33 @@ def main(argv=None):
     p=subs.add_parser("grid",help="Offline fixed-column line sampling or calibrated heatmap-cell extraction")
     p.add_argument("--config",type=Path,required=True);p.add_argument("--out",type=Path,required=True)
     p.add_argument("--columns",type=int,default=49)
+    p=subs.add_parser("preflight",help="Is this a 1-D series? digitize|manual|reject before any calibration")
+    p.add_argument("image",type=Path);p.add_argument("--plot-bounds",help="left,top,right,bottom (optional)")
+    p.add_argument("--ocr",action="store_true");p.add_argument("--ocr-json",type=Path)
+    p.add_argument("--features",action="store_true",help="Include the measured features")
+    p=subs.add_parser("suggest-anchors",help="Propose axis anchors from OCR tick labels and tick marks, for review")
+    p.add_argument("image",type=Path);p.add_argument("--plot-bounds",required=True,help="left,top,right,bottom")
+    p.add_argument("--ocr",action="store_true");p.add_argument("--ocr-json",type=Path)
+    p.add_argument("--x-kind",choices=["numeric","date_day"],default="numeric")
+    p.add_argument("--year",type=int,help="Year for day-month labels such as 15-Apr")
     args=parser.parse_args(argv)
     try:
-        if args.command=="inspect":
+        if args.command in ("preflight","suggest-anchors"):
+            items=json.loads(args.ocr_json.read_text()) if args.ocr_json else None
+            if args.ocr:
+                from .ocr import run_rapidocr
+                items=run_rapidocr(args.image)
+            bounds=[int(x) for x in args.plot_bounds.split(",")] if args.plot_bounds else None
+            if args.command=="preflight":
+                from .preflight import preflight
+                result=preflight(args.image,bounds,items)
+                if not args.features:result.pop("features")
+            else:
+                from .anchors import suggest_anchors
+                if items is None:raise ValueError("suggest-anchors needs OCR: --ocr or --ocr-json.")
+                result=suggest_anchors(args.image,bounds,items,x_kind=args.x_kind,year=args.year)
+            print(json.dumps(result,indent=2,ensure_ascii=False))
+        elif args.command=="inspect":
             bounds=[int(x) for x in args.plot_bounds.split(",")]
             with Image.open(args.image) as im:region_mask(im.size,[dict(bounds=bounds,verified=True)])
             items=json.loads(args.ocr_json.read_text()) if args.ocr_json else []

@@ -384,10 +384,26 @@ def trace_colour_path(
             }
         )
     coverage = observed / max(1, len(path))
+    # GISWLH: tracking plausibility. A rival is another run in the same column,
+    # clearly apart from the chosen one with at least half its support, so the
+    # path could as well have followed it (a same-colour curve, text, hatching).
+    rivals = 0
+    for column, chosen in zip(candidates, selected):
+        if math.isnan(chosen["y"]):
+            continue
+        apart = max(3.0, 2 * chosen["width"])
+        rivals += any(abs(c["y"] - chosen["y"]) > apart and c["support"] >= 0.5 * chosen["support"] for c in column)
+    counts = [len(column) for column in candidates if column]
+    diagnostics = {
+        "candidates_per_column_median": float(np.median(counts)) if counts else 0.0,
+        "ambiguous_column_ratio": round(rivals / max(1, observed), 4),
+        "rival_columns": rivals,
+    }
     return {
         "status": "extracted" if coverage >= 0.85 else "partial_visible",
         "path": path,
         "coverage": round(float(coverage), 4),
+        "diagnostics": diagnostics,
         "mean_jump_px": round(float(np.mean(jumps)), 4) if jumps else None,
         "p95_jump_px": round(float(np.percentile(jumps, 95)), 4) if jumps else None,
         "hard_mask_pixels": int(np.count_nonzero(hard)),

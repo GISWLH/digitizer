@@ -11,7 +11,11 @@ from .masks import read_config, region_mask, mask_overlay, sha256
 from .calibration import calibration, separable_anchors
 from .colour import score_map, normalised_image, score_tolerance
 from . import vertex
-from ._thu.raster_digitizer_core import AxisCalibration, trace_colour_path
+from .joint import trace_joint
+from .provenance import provenance
+from .sanity import trace_sanity
+from .style import style_evidence
+from ._thu.raster_digitizer_core import AxisCalibration, trace_colour_path, colour_score, _as_rgb
 from ._thu.candidate_digitize_scatter import extract_scatter_points
 from ._thu.candidate_digitize_bar_chart import extract_bar_chart
 from ._thu.candidate_digitize_heatmap import extract_heatmap
@@ -89,6 +93,86 @@ def isolated_points(rgb, mask, bounds, color, color_tolerance=36, min_diameter=4
     return points
 
 
+def hysteresis(trace, threshold, seed_score=None):
+    """Weak evidence continues a stroke but cannot start one.
+
+    After a hidden span the path would otherwise restart on faint chroma
+    fringes of neighbouring series. The seed is relative to this stroke's own
+    peaks, so a uniformly blurred line still seeds.
+    """
+    path, unseeded, start = trace["path"], 0, 0
+    peaks = [p["peak_score"] for p in path if p["y_pixel"] is not None]
+    if seed_score is None:
+        seed_score = max(threshold + .05, .5 * float(np.median(peaks))) if peaks else 1.0
+    trace["seed_score"] = seed_score
+    for end in range(len(path) + 1):
+        if end == len(path) or path[end]["y_pixel"] is None:
+            run_ = path[start:end]
+            if run_ and max(p["peak_score"] for p in run_) < seed_score:
+                for p in run_:
+                    p.update(y_pixel=None, status="weak_unseeded", uncertainty_px=None)
+                unseeded += len(run_)
+            start = end + 1
+    trace["unseeded_columns"] = unseeded
+    observed = sum(p["y_pixel"] is not None for p in path)
+    trace["coverage"] = round(observed / max(1, len(path)), 4)
+    return trace
+
+
+def trace_line(rgb, color, bounds, mask, options=None, score=None):
+    """THU column trace of one series with diagnostics; `score` is unmixed evidence.
+
+    Shared by run() and by subproject helpers that write their own long tables,
+    so both trace with the same defaults.
+    """
+    options = dict(options or {})
+    # A long horizontal stroke can be valid scientific data.
+    # Axes/grid lines need explicit geometry; occupancy is not proof.
+    options.setdefault("suppress_horizontal", False)
+    options.setdefault("min_chroma_fraction", .12)
+    if score is not None:
+        options.setdefault("score_threshold", .30)
+        options["score_override"] = score
+    seed_score = options.pop("seed_score", None)
+    trace = trace_colour_path(rgb, target=color, plot_bounds=bounds, exclusion_bitmap=mask, **options)
+    if score is not None:
+        hysteresis(trace, options["score_threshold"], seed_score)
+    return trace
+
+
+def rgb_evidence(rgb, color, sigma=24.0, tolerance=48.0, min_chroma_fraction=.12):
+    """The RGB-radius score trace_colour_path uses, for routes that need the map itself."""
+    score, _ = colour_score(rgb, color, sigma=sigma, tolerance=tolerance)
+    neutral = np.ptp(rgb.astype(float), axis=2) < float(np.ptp(_as_rgb(color))) * min_chroma_fraction
+    score[neutral] = 0
+    return score
+
+
+def joint_traces(evidence, masks, bounds, seeds, options=None, unmixed=True):
+    """Trace seeded curves together; returns {name: trace} with hysteresis on unmixed evidence."""
+    names = list(evidence)
+    options = dict(options or {})
+    options.setdefault("threshold", .30)
+    union = np.zeros(next(iter(masks.values())).shape, bool)
+    for m in masks.values():
+        union |= m
+    scores = []
+    for name in names:
+        s = np.array(evidence[name], dtype=np.float32); s[masks[name]] = 0; scores.append(s)
+    result = trace_joint(scores, bounds, [seeds[n] for n in names], exclusion=union, **options)
+    traces = {}
+    for name, track in zip(names, result["tracks"]):
+        k = names.index(name)
+        trace = dict(track, route="joint_continuity", stroke_width_px=result["stroke_width_px"],
+                     pairs=[dict(p, curves=[names[i] for i in p["curves"]]) for p in result["pairs"] if k in p["curves"]],
+                     touches=[dict(e, curves=[names[i] for i in e["curves"]]) for e in result["events"] if k in e["curves"]],
+                     parameters=result["parameters"])
+        if unmixed:
+            hysteresis(trace, options["threshold"])
+        traces[name] = trace
+    return traces
+
+
 def run(config_path, output_dir, *, ignore_exclusions=False):
     config_path, output_dir = Path(config_path), Path(output_dir)
     config, image_path = read_config(config_path)
@@ -131,6 +215,26 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
             corners = [back(x, y) for x, y in ((rect[0], rect[1]+3), (rect[2], rect[1]+3), (rect[2], rect[3]-3), (rect[0], rect[3]-3))]
             frame = Image.new("1", image.size, 0); ImageDraw.Draw(frame).polygon([tuple(map(float, c)) for c in corners], fill=1)
             outside_frame = ~np.asarray(frame, dtype=bool)
+        unmixed, joint = {}, {}
+        if kind == "line" and config.get("split_by") == "continuity":
+            # Curves colour cannot separate are traced together from reviewed seeds.
+            if any("seed" not in s for s in config["series"]):
+                raise ValueError("split_by continuity needs a reviewed [x_pixel, y_pixel] seed on every series.")
+            evidence, masks = {}, {}
+            for s in config["series"]:
+                opts = s.get("parameters", {})
+                masks[s["name"]] = region_mask(image.size, exclusions, s["name"]) | outside_frame
+                if opts.get("colour_model", config.get("colour_model", "rgb")) == "unmix":
+                    unmixed[s["name"]] = score_map(rgb, s["color"], bounds, competitors=[o["color"] for o in config["series"] if o["name"] != s["name"]],
+                        exclusion=masks[s["name"]], refine=opts.get("refine_colour", True), residual_sigma=opts.get("residual_sigma"),
+                        competition_margin=opts.get("competition_margin", 0.0))
+                    evidence[s["name"]] = unmixed[s["name"]][0]
+                else:
+                    evidence[s["name"]] = rgb_evidence(rgb, s["color"], **{k: opts[k] for k in ("sigma", "tolerance", "min_chroma_fraction") if k in opts})
+                if s.get("style"):
+                    evidence[s["name"]], details[f"style:{s['name']}"] = style_evidence(evidence[s["name"]], bounds, s["style"])
+            joint = joint_traces(evidence, masks, bounds, {s["name"]: s["seed"] for s in config["series"]},
+                                 config.get("joint_parameters"), unmixed=len(unmixed) == len(evidence))
         for series in config["series"]:
             name, color = series["name"], series["color"]
             if series.get("marker", "filled") not in {"filled", "hollow", "isolated"}:
@@ -145,7 +249,7 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
             source_rgb, source_path = rgb, image_path
             if model == "unmix":
                 # Background-unmixed evidence; competitors are the other declared series.
-                score, evidence = score_map(rgb, color, bounds, competitors=[s["color"] for s in config["series"] if s["name"] != name],
+                score, evidence = unmixed.get(name) or score_map(rgb, color, bounds, competitors=[s["color"] for s in config["series"] if s["name"] != name],
                     exclusion=mask | outside_frame, refine=unmix_options.get("refine_colour", True),
                     residual_sigma=unmix_options.get("residual_sigma"), competition_margin=unmix_options.get("competition_margin", 0.0))
                 details[f"colour:{name}"] = evidence
@@ -196,34 +300,14 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
                 details[name] = dict(route="vertex_fit", vertex_step=vertex_step, origin=prep["origin"], **info)
                 points = [dict(v, x_value=float(x)) for v, x in zip(vertices, xs)]
             elif kind == "line":
-                # A long horizontal stroke can be valid scientific data.
-                # Axes/grid lines need explicit geometry; occupancy is not proof.
-                options.setdefault("suppress_horizontal", False)
-                options.setdefault("min_chroma_fraction", .12)
-                if model == "unmix":
-                    options.setdefault("score_threshold", .30)
-                    options["score_override"] = score
-                seed_score = options.pop("seed_score", None)
-                trace = trace_colour_path(rgb, target=color, plot_bounds=bounds, exclusion_bitmap=mask, **options)
-                if model == "unmix":
-                    # Hysteresis: weak evidence continues a stroke but cannot start one.
-                    # After a hidden span the path would otherwise restart on faint
-                    # chroma fringes of neighbouring series. The seed is relative to
-                    # this stroke's own peaks, so a uniformly blurred line still seeds.
-                    path, unseeded, start = trace["path"], 0, 0
-                    peaks = [p["peak_score"] for p in path if p["y_pixel"] is not None]
-                    if seed_score is None:
-                        seed_score = max(options["score_threshold"] + .05, .5 * float(np.median(peaks))) if peaks else 1.0
-                    trace["seed_score"] = seed_score
-                    for end in range(len(path) + 1):
-                        if end == len(path) or path[end]["y_pixel"] is None:
-                            run_ = path[start:end]
-                            if run_ and max(p["peak_score"] for p in run_) < seed_score:
-                                for p in run_:
-                                    p.update(y_pixel=None, status="weak_unseeded", uncertainty_px=None)
-                                unseeded += len(run_)
-                            start = end + 1
-                    trace["unseeded_columns"] = unseeded
+                evidence_map = score if model == "unmix" else None
+                if series.get("style") and not joint:
+                    # Dash pattern separates same-colour curves; RGB evidence is the THU score.
+                    base = evidence_map if evidence_map is not None else rgb_evidence(rgb, color, **{k: options[k] for k in ("sigma", "tolerance", "min_chroma_fraction") if k in options})
+                    evidence_map, details[f"style:{name}"] = style_evidence(base, bounds, series["style"])
+                    for k in ("sigma", "tolerance", "min_chroma_fraction"):
+                        options.pop(k, None)
+                trace = joint[name] if joint else trace_line(rgb, color, bounds, mask, options, evidence_map)
                 details[name] = trace
                 points = [dict(x_pixel=p["x_pixel"], y_pixel=p["y_pixel"], status=p["status"], uncertainty_px=p.get("uncertainty_px")) for p in trace["path"]]
             elif series.get("marker", "filled") == "hollow":
@@ -275,6 +359,19 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
                     x_error, y_error = cal.errors(px, py, pixel_sigma=p.get("uncertainty_px") or .75)
                 records.append(dict(series=name,x=x_value,y=y_value,x_pixel=px,y_pixel=py if py is not None else p.get("residual_y_pixel"),status=status,
                     extraction_error=y_error,x_error=x_error))
+        # Calibration R² cannot tell whether the right curve was followed.
+        sanity = dict(config.get("trace_sanity", {}))
+        enforce = sanity.pop("enforce", False)
+        traced = {n: details[n]["path"] for n in names if isinstance(details.get(n), dict) and "path" in details[n]}
+        for name, path in traced.items():
+            verdict = trace_sanity(details[name], others=[(o, p) for o, p in traced.items() if o != name], limits=sanity)
+            details[name]["trace_sanity"] = verdict
+            if enforce and not verdict["ok"]:
+                for row in records:
+                    if row["series"] == name and row["y"] is not None:
+                        row.update(y=None, extraction_error=None, status="withheld_trace_sanity")
+        if traced:
+            details["trace_sanity_ok"] = all(details[n]["trace_sanity"]["ok"] for n in traced)
     elif kind == "bar":
         if any(r.get("type", "rectangle") != "rectangle" or r.get("series") for r in exclusions):
             raise ValueError("Bar route currently supports global rectangles only.")
@@ -307,7 +404,8 @@ def run(config_path, output_dir, *, ignore_exclusions=False):
     with (output_dir/"data.csv").open("w",newline="",encoding="utf-8") as f:
         writer=csv.DictWriter(f,fieldnames=FIELDS);writer.writeheader();writer.writerows(records)
     present=sum(row["y"] is not None for row in records)
-    report=dict(schema_version=1,engine="THU Digitizer + GISWLH legend-aware extensions",kind=kind,
+    report=dict(schema_version=1,engine="THU Digitizer + GISWLH legend-aware extensions",
+        **{k: v for k, v in provenance().items() if k in ("engine_version", "engine_git_sha", "extraction_method")},kind=kind,
         image_sha256=config["image_sha256"],config_sha256=sha256(config_path),csv_sha256=sha256(output_dir/"data.csv"),
         rows=len(records),numeric_rows=present,excluded_pixels=int(all_mask.sum()),
         ablation_ignore_exclusions=ignore_exclusions,config=config,details=details,

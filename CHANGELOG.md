@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-11-29
 
 - Retire the optional generative-recolouring route (`ai_provider.py`,
   `ai_assist.py`, `ai-prepare`/`ai-edit`/`ai-extract`, `benchmarks/ai/`,
@@ -28,6 +28,34 @@
 - Rewrite the three READMEs around an animated hero built from the real f05 CSV
   (`design/hero/build.py`) and a scoreboard of every published score, failures
   included (`scripts/build_scoreboard.py`).
+
+### Engine 1.1.0 (from the evapo field report: 1,267 papers, 1,248 CSVs)
+
+- Traceability: `__version__` was still 0.3.0; it is now 1.1.0 and every
+  `report.json` records `engine_version`, `engine_git_sha` and
+  `extraction_method` (`digitizer_core/1.1.0+<sha>[.dirty]`).
+- Masks bound to pixels: `masks.mask_record`/`load_mask` store a decoded-pixel
+  hash, image size and plot bounds, and refuse another image or frame with
+  `mask_image_mismatch` (also unbound legacy files).
+- `preflight`: digitize/manual/reject before calibration, from pixels and OCR.
+  On 248 evapo images: no line plot rejected (0/169); 35 of 72 scatter, map,
+  diagram and text images rejected. See `references/preflight.md`.
+- `trace_sanity` for every line series: coverage, span coverage, candidates per
+  column, ambiguous columns, coincidence between series and caller references;
+  opt-in `enforce` withholds a failing series. On a three-curve black-and-white
+  figure it refuses all four wrong traces tried and passes both right ones.
+- Line style evidence (`style: solid|dashed|dotted`) and joint continuity
+  tracking of up to three seeded curves (`split_by: "continuity"`), with
+  unresolved touches reported as ambiguous. Both reproduce the frozen s02
+  same-colour crossing at 100% (single trace: flagged as 60% ambiguous).
+- `suggest-anchors`: anchor proposals from OCR tick labels, tick marks and
+  gridlines, including slanted labels and merged label rows.
+- `timeaxis`: day-number calibration for daily axes (ISO, YYYY-DDD, day of
+  year, 15-Apr labels).
+- `engine.trace_line`/`joint_traces` let subproject helpers trace with the
+  engine's defaults instead of calling the THU primitive directly.
+- Defaults and the frozen regression (98.20%), FLUX (f01–f08) and held-out
+  stress (87.14%) scores are unchanged.
 
 ## 1.0.0 — 2026-11-28
 

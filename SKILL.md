@@ -27,6 +27,19 @@ For a PDF, render the requested page before calibrating:
 .venv/bin/python -m digitizer_core.cli render-pdf paper.pdf --page 4 --dpi 200 --out page4.png
 ```
 
+Before calibrating anything, triage the image (≈1 s; OCR makes rejects possible):
+
+```bash
+.venv/bin/python -m digitizer_core.cli preflight figure.png --ocr-json figure.ocr.json
+.venv/bin/python -m digitizer_core.cli suggest-anchors figure.png --plot-bounds 80,30,950,650 --ocr-json figure.ocr.json
+```
+
+`preflight` returns `digitize|manual|reject` with reasons. It rejects only on
+clear evidence (fit statistics or a 1:1 line on a cloud, map coordinates, running
+text) and never without OCR; read [preflight](references/preflight.md) for its
+measured error rates. `suggest-anchors` proposes anchors from tick labels and
+tick marks, with outliers flagged; confirm each against the figure.
+
 Choose the panel and visible representation before measuring. Verify at least
 two ticks on each numeric axis, linear versus log10 coordinates, target series
 colours and plot bounds on the exact input image. Read
@@ -84,6 +97,19 @@ doubtful markers. For dense regularly sampled series (daily NEE), declare
 or gappy curves. Inspect `evidence-{series}.png` and the refined colour in
 `report.json`, and check overlays at legends and same-hue crossings. Read
 [robustness](references/robustness.md) before quoting stress results.
+
+## Same-colour curves and tracking plausibility
+
+Calibration R² proves the axes, not that the right curve was followed. Every
+line series gets `trace_sanity` in `report.json` (coverage, span coverage,
+candidates per column, ambiguous columns, coincidence with other series); set
+`trace_sanity: {"enforce": true}` to withhold a failing series. When colour cannot
+separate curves: declare `style` (`solid`/`dashed`/`dotted`) per series, and for
+curves that touch set `split_by: "continuity"` with a reviewed `seed` on every
+series (a point or a list of points). Touches that geometry cannot resolve are
+reported as ambiguous until a seed re-anchors the curve; add seeds, never
+loosen limits. `report.json` and `extraction_method` name the engine version
+and commit, so every CSV can be traced to the code that produced it.
 
 ## Deliver and validate
 
