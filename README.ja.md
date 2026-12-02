@@ -68,7 +68,7 @@ CSV、原図、マスク、重ね合わせ図、CSV からの再描画、比較�
 
 ## クイックスタート
 
-> Plotback は 2026 年 11 月まで *digitizer* という名前でした。コマンド、Python パッケージ（`digitizer_core`）、エージェントスキル名は当面 `digitizer` のままです。
+> Plotback は 2026 年 11 月まで *digitizer* という名前でした。コマンドと Python パッケージ（`digitizer_core`）は当面 `digitizer` のままで、エージェントスキル名は `plotback` に統一されています。
 
 ```bash
 git clone https://github.com/GISWLH/plotback.git && cd plotback
@@ -187,16 +187,16 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## AI エージェントから使う
 
-リポジトリのルートがスキルパッケージです（[`SKILL.md`](SKILL.md)）。スキル名は当面 `digitizer` のままです。
+リポジトリのルートがスキルパッケージです（[`SKILL.md`](SKILL.md)）。スキル名は `plotback` です。
 
 ```bash
-git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/plotback   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/plotback    # Codex
 ```
 
 あとは次のように依頼します：
 
-> $digitizer でこの論文図を抽出してください。軸、系列、凡例マスクを確認し、CSV と比較画像を出力。隠れたデータは欠損のままにし、実測量と推定量を区別し、独立した参照がなければ精度を報告しないでください。
+> $plotback でこの論文図を抽出してください。軸、系列、凡例マスクを確認し、CSV と比較画像を出力。隠れたデータは欠損のままにし、実測量と推定量を区別し、独立した参照がなければ精度を報告しないでください。
 
 ## できないこと
 

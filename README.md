@@ -68,7 +68,7 @@ CSV、原图、遮罩、覆盖图、CSV 重绘、并排对比、误差估计和 
 
 ## 快速开始
 
-> Plotback 在 2026 年 11 月之前名为 *digitizer*。命令行、Python 包（`digitizer_core`）和 Agent 技能名暂时仍为 `digitizer`。
+> Plotback 在 2026 年 11 月之前名为 *digitizer*。命令行与 Python 包（`digitizer_core`）暂时仍为 `digitizer`，Agent 技能名已统一为 `plotback`。
 
 ```bash
 git clone https://github.com/GISWLH/plotback.git && cd plotback
@@ -187,16 +187,16 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## 在 AI Agent 中使用
 
-仓库根目录就是技能包（[`SKILL.md`](SKILL.md)），技能名暂时仍为 `digitizer`。
+仓库根目录就是技能包（[`SKILL.md`](SKILL.md)），技能名为 `plotback`。
 
 ```bash
-git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/plotback   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/plotback    # Codex
 ```
 
 然后这样提问：
 
-> 用 $digitizer 提取这张论文图。核验坐标轴、系列与图例遮罩，导出 CSV 和对比图。被遮挡的数据留空，区分实测量和估算量；没有独立参考就不报告准确率。
+> 用 $plotback 提取这张论文图。核验坐标轴、系列与图例遮罩，导出 CSV 和对比图。被遮挡的数据留空，区分实测量和估算量；没有独立参考就不报告准确率。
 
 ## 能力边界
 

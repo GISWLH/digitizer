@@ -1,9 +1,9 @@
 ---
-name: digitizer
+name: plotback
 description: Digitize scientific figure images or PDF panels into auditable CSV, using THU Digitizer with precise legend exclusion. Use for calibrated lines, visible scatter markers, bars, and heatmaps.
 ---
 
-# Digitizer
+# Plotback
 
 Turn visible figure geometry into CSV plus original, legend mask, extraction
 overlay, recreation and side-by-side comparison. The primary engines are

@@ -68,7 +68,7 @@ Sample lines on a fixed x-grid without interpolating gaps, or export calibrated 
 
 ## Quick start
 
-> Plotback was called *digitizer* until November 2026. The command, the Python package (`digitizer_core`) and the agent-skill name are still `digitizer` for now.
+> Plotback was called *digitizer* until November 2026. The command and the Python package (`digitizer_core`) are still `digitizer` for now; the agent-skill name is now `plotback`.
 
 ```bash
 git clone https://github.com/GISWLH/plotback.git && cd plotback
@@ -187,16 +187,16 @@ digitizer grid --config benchmarks/cases/p01/config.json --out runs/heatmap-grid
 
 ## Use it from your AI agent
 
-The repository root is the skill package ([`SKILL.md`](SKILL.md)); its skill name is still `digitizer`.
+The repository root is the skill package ([`SKILL.md`](SKILL.md)); its skill name is `plotback`.
 
 ```bash
-git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/digitizer   # Claude Code
-git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/digitizer    # Codex
+git clone https://github.com/GISWLH/plotback.git ~/.claude/skills/plotback   # Claude Code
+git clone https://github.com/GISWLH/plotback.git ~/.codex/skills/plotback    # Codex
 ```
 
 Then ask:
 
-> Use $digitizer on this paper figure. Review axes, series and legend masks; export CSV and comparison images. Leave occluded data missing, distinguish measured from estimated quantities, and report no accuracy without an independent reference.
+> Use $plotback on this paper figure. Review axes, series and legend masks; export CSV and comparison images. Leave occluded data missing, distinguish measured from estimated quantities, and report no accuracy without an independent reference.
 
 ## Honest limits
 
